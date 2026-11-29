@@ -192,7 +192,8 @@
         HC.sset('draftRoster', id, true);
       }
       HC.touchRecent(id);
-      window.location.href = from === 'matchcard' ? 'matchcard-generator' : from === 'multiplayer' ? 'multiplayer' : 'tools';
+      var back = new URLSearchParams(location.search).get('back');
+      window.location.href = from === 'matchcard' ? 'matchcard-generator' : from === 'multiplayer' ? 'multiplayer' : back === 'tracker' ? 'tools?for=tracker' : 'tools';
     }).catch(fail);
   }
 

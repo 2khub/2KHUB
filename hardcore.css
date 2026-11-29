@@ -288,3 +288,45 @@ body.hc.enter { animation: pageIn .24s steps(4) both; }
 .cc-banner a { color: #fff; }
 .cc-btns { display: flex; gap: 8px; flex: 0 0 auto; }
 @media (prefers-reduced-motion: reduce) { .cc-banner { animation: none; } }
+
+/* ---------- textures for the navigation bars (soft gradient, fine scanlines, a bevel) ---------- */
+:root {
+  --tex-bar: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px), linear-gradient(#17172b, #0b0b14);
+  --tex-side: repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 7px), linear-gradient(180deg, #151528, #0a0a12 70%, #12091a);
+}
+.hc-header { background: var(--tex-bar); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), inset 0 -1px 0 rgba(0,0,0,.5), 0 3px 0 rgba(0,0,0,.45); }
+.hc-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; background: repeating-linear-gradient(90deg, var(--red-dark) 0 6px, transparent 6px 10px); opacity: .6; pointer-events: none; }
+.hc-nav a.on { background: var(--surface-3); }
+.hc-nav a:hover { background: var(--surface-2); }
+
+/* ---------- transition card between the site and Universe Mode ---------- */
+html.ls-boot body { visibility: hidden; }
+.ls { position: fixed; inset: 0; z-index: 9800; visibility: visible; display: flex; align-items: center; justify-content: center; padding: 24px; background: #07070d; opacity: 0; transition: opacity .3s ease; overflow: hidden; }
+.ls::before { content: ""; position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 0 52%, color-mix(in srgb, var(--c) 22%, transparent) 52% 74%, transparent 74%); transform: translateX(8%); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.ls.show { opacity: 1; }
+.ls.show::before { transform: translateX(0); }
+.ls.boot, .ls.boot::before { transition: none; }
+.ls.out { opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+.ls-card { position: relative; width: min(720px, 100%); }
+.ls-card > * { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
+.ls.show .ls-card > *, .ls.boot .ls-card > * { opacity: 1; transform: none; }
+.ls.show .ls-card > :nth-child(2) { transition-delay: .05s; } .ls.show .ls-card > :nth-child(3) { transition-delay: .12s; } .ls.show .ls-card > :nth-child(4) { transition-delay: .2s; }
+.ls.show .ls-card > :nth-child(8) { transition-delay: .44s; } .ls.show .ls-card > :nth-child(5) { transition-delay: .26s; } .ls.show .ls-card > :nth-child(6) { transition-delay: .32s; } .ls.show .ls-card > :nth-child(7) { transition-delay: .38s; }
+.ls.boot .ls-card > * { transition: none; }
+.ls-logo { display: block; height: 48px; width: auto; margin-bottom: 34px; image-rendering: pixelated; }
+.ls-kicker { font: 600 14px var(--font); letter-spacing: .22em; text-transform: uppercase; color: var(--text-2); }
+.ls-name { margin-top: 6px; font: 400 clamp(44px, 9vw, 84px)/1 var(--font-d); text-transform: uppercase; color: #fff; overflow-wrap: anywhere; }
+.ls-rule { width: 96px; height: 5px; margin: 18px 0; background: var(--c); }
+.ls-show { display: flex; align-items: center; gap: 12px; }
+.ls-show i { width: 6px; height: 30px; background: var(--c); flex: none; }
+.ls-show b { font: 400 30px/1 var(--font-d); text-transform: uppercase; }
+.ls-show span { font: 500 15px var(--font); color: var(--text-2); }
+.ls-when { margin-top: 8px; font: 500 16px var(--font); letter-spacing: .05em; color: var(--text-2); }
+.ls-stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border); font: 400 14px var(--font); color: var(--muted); }
+.ls-stats b { color: #fff; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .ls, .ls::before, .ls-card > * { transition: none !important; transform: none !important; } }
+.ls-load { margin-top: 30px; }
+.ls-bar { height: 8px; background: #181826; border: 1px solid var(--border); }
+.ls-bar i { display: block; height: 100%; width: 0; background: var(--c); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 70%, transparent); }
+.ls-row { display: flex; justify-content: space-between; margin-top: 8px; font: 500 12px var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.ls-pct { color: #fff; font-weight: 600; letter-spacing: .04em; }

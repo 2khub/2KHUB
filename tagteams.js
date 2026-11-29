@@ -1,5 +1,5 @@
 /* 2UHub Tag Teams — shared by setup, the draft board and the match card maker.
-   A team is 2 to 6 superstars with an optional name. Teams are saved per game in
+   A team is 2 to 6 superstars with an optional name (3 or more is a faction). Teams are saved per game in
    localStorage and drafted together as a single pick. Requires hardcore.js (window.HC). */
 (function () {
   'use strict';
@@ -82,7 +82,7 @@
       '<div class="tt-list" id="tt-list"></div>';
 
     var modal = HC.openModal({
-      title: editing ? 'Edit Tag Team' : 'Create Tag Team',
+      title: editing ? 'Edit Team' : 'Create Team or Faction',
       body: body,
       wide: true,
       focus: false,
@@ -106,7 +106,7 @@
       }).join('') : '<div class="tt-empty-hint">Click superstars below to add them to the team.</div>';
       var ready = picked.length >= MIN_MEMBERS;
       membersEl.classList.toggle('ready', ready);
-      countEl.innerHTML = '<b>' + picked.length + '</b> selected' + (ready ? ' — ready to save' : ' — pick at least ' + MIN_MEMBERS) + ' (max ' + MAX_MEMBERS + ')';
+      countEl.innerHTML = '<b>' + picked.length + '</b> selected' + (ready ? ' — ready to save, ' + (picked.length >= 3 ? 'a faction' : 'a tag team') : ' — pick at least ' + MIN_MEMBERS) + ' (max ' + MAX_MEMBERS + ')';
       saveBtn.disabled = !ready;
       nameEl.placeholder = picked.length >= 2 ? autoName(picked) : 'Leave blank to auto-name';
     }

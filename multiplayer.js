@@ -91,6 +91,44 @@ function switchState(stateId) {
 
 // roster step above "Host a draft": your recent rosters + Browse rosters. A roster must be picked before hosting.
 let rosterChoices = [];
+// tag teams are drafted together as one pick, like a superstar: Men / Women / Teams are the three kinds of pick
+let roomTeams = [];
+let poolView = 'all';
+function asList(x) { return Array.isArray(x) ? x : Object.values(x || {}); }
+function teamsOfRoster() { return (window.TagTeams && selectedRoster) ? window.TagTeams.list(selectedRoster) : []; }
+function updateTeamInfo() {
+    const info = document.getElementById('mp-team-info');
+    const btn = document.getElementById('btn-teams');
+    const n = teamsOfRoster().length;
+    if (info) info.textContent = n ? n + ' tag team' + (n === 1 ? '' : 's') + ' in this roster. Teams are drafted together, like one superstar.' : 'No tag teams yet. Teams are drafted together, like one superstar.';
+    if (btn) btn.disabled = !selectedRoster;
+}
+function openTeamsManager() {
+    const TT = window.TagTeams;
+    if (!TT || !selectedRoster) { showToast('Pick a roster first.', 'warning'); return; }
+    const body = document.createElement('div');
+    body.className = 'mp-tm';
+    function draw() {
+        const list = TT.list(selectedRoster);
+        body.innerHTML = (list.length ? list.map(t => '<div class="mp-tm-row" data-id="' + HC.esc(t.id) + '">' + TT.facesHTML(t) + '<span class="mp-tm-nm">' + HC.esc(TT.displayName(t)) + '</span>' +
+            '<button type="button" class="btn btn-steel btn-sm" data-a="edit">Edit</button><button type="button" class="btn btn-steel btn-sm" data-a="del">Delete</button></div>').join('')
+            : '<p class="muted">No tag teams yet. A team is 2 or more superstars drafted together in one pick.</p>') +
+            '<button type="button" class="btn btn-primary btn-sm" data-a="new">+ New team or faction</button>';
+    }
+    draw();
+    body.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-a]'); if (!b) return;
+        const row = b.closest('.mp-tm-row'), id = row && row.dataset.id;
+        const done = () => { draw(); updateTeamInfo(); };
+        if (b.dataset.a === 'new') TT.openBuilder({ rosterId: selectedRoster, pool: superstars, onSave: done });
+        else if (b.dataset.a === 'edit') TT.openBuilder({ rosterId: selectedRoster, pool: superstars, team: TT.find(selectedRoster, id), onSave: done });
+        else if (b.dataset.a === 'del') {
+            const t = TT.find(selectedRoster, id);
+            if (t) HC.confirm({ title: 'Delete tag team?', message: 'Delete "' + TT.displayName(t) + '"? The superstars are not affected.', okLabel: 'Delete', kind: 'danger' }).then(ok => { if (ok) { TT.remove(selectedRoster, id); done(); } });
+        }
+    });
+    HC.openModal({ title: 'Teams and factions', body: body, actions: [{ label: 'Done', kind: 'primary' }] });
+}
 
 function renderRosterPicker() {
     const grid = document.getElementById('mp-roster-grid');
@@ -155,6 +193,7 @@ async function loadRosterData(rosterId) {
         selectedRoster = rosterId;
         selectedRosterName = data.name || '';
         renderSuperstarList();
+        updateTeamInfo();
 
     } catch (e) {
         console.error(e);
@@ -254,8 +293,10 @@ function renderSuperstarList() {
     const tierLabels = { "high": "Main Event", "mid": "Mid Card", "low": "Jobber" };
     const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : "";
 
+    if (poolView === 'teams') { renderTeamCards(container, countSpan, searchTerm); return; }
     let filtered = superstars.slice();
-    
+
+    if (poolView === 'man' || poolView === 'woman') filtered = filtered.filter(s => s.sex === poolView);
     if (searchTerm) {
         filtered = filtered.filter(s => s.name.toLowerCase().includes(searchTerm));
     }
@@ -289,6 +330,57 @@ function renderSuperstarList() {
             </div>
         `;
         container.appendChild(card);
+    });
+}
+
+// the teams that can still be drafted: every member is still in the pool
+function availableTeams() {
+    const names = new Set(superstars.map(s => s.name));
+    return roomTeams.map(t => ({ id: t.id, name: t.name, members: asList(t.members) })).filter(t => t.members.length >= 2 && t.members.every(m => names.has(m.name)));
+}
+function renderTeamCards(container, countSpan, searchTerm) {
+    const list = availableTeams().filter(t => !searchTerm || t.name.toLowerCase().includes(searchTerm) || t.members.some(m => m.name.toLowerCase().includes(searchTerm)))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+    if (countSpan) countSpan.textContent = list.length;
+    if (!list.length) {
+        container.innerHTML = '<div class="mp-none">' + (roomTeams.length ? 'No tag team is left.' : 'This room has no tag teams.') + '</div>';
+        return;
+    }
+    list.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'roster-card team-card';
+        card.onclick = () => handleTeamClick(card, t);
+        card.innerHTML = '<span class="team-faces">' + t.members.slice(0, 4).map(m => '<img src="' + HC.esc(m.img || HC.FALLBACK_IMG) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">').join('') + '</span>' +
+            '<div class="card-info"><div class="card-name">' + HC.esc(t.name) + '</div><div class="card-meta">' + (t.members.length > 2 ? 'Faction' : 'Tag team') + ' \u2022 ' + t.members.map(m => HC.esc(m.name)).join(' \u00b7 ') + '</div></div>';
+        container.appendChild(card);
+    });
+}
+async function handleTeamClick(card, team) {
+    if (card.classList.contains('drafted') || !currentRoomCode) return;
+    const roomRef = ref(db, `rooms/${currentRoomCode}`);
+    const snapshot = await get(roomRef);
+    const roomData = snapshot.val();
+    if (!roomData || roomData.currentTurn !== userId) return;
+    const available = asList(roomData.availableRoster);
+    const names = team.members.map(m => m.name);
+    if (!names.every(n => available.some(s => s.name === n))) { showToast('A member of that team is no longer available.', 'warning'); return; }
+    const myPlayerData = roomData.players[userId];
+    if (!myPlayerData) return;
+    card.classList.add('drafted');
+    const brandId = myPlayerData.brandId || userId;
+    const brandConfig = brandsConfig.find(b => b.id === brandId);
+    const brandName = brandConfig ? brandConfig.name : myPlayerData.brandName;
+    const brandColor = brandConfig ? brandConfig.color : myPlayerData.brandColor;
+    playDraftAnimation(team.name, brandName, brandColor, team.members[0].img);
+    team.members.forEach(m => addToDraftedList(m.name, m.img, brandId));
+    const updatedDrafted = [...asList(myPlayerData.draftedSuperstars), ...team.members.map(m => ({ name: m.name, img: m.img || '' }))];
+    const updatedAvailable = available.filter(s => !names.includes(s.name));
+    const playerIds = Object.keys(roomData.players);
+    const nextTurn = playerIds[(playerIds.indexOf(userId) + 1) % playerIds.length];
+    await update(roomRef, {
+        [`players/${userId}/draftedSuperstars`]: updatedDrafted,
+        availableRoster: updatedAvailable,
+        currentTurn: nextTurn
     });
 }
 
@@ -538,6 +630,7 @@ function listenToRoom(code) {
                 }
             }
             
+            roomTeams = asList(data.teams);
             // ALWAYS update available roster if provided
             if (data.availableRoster) {
                 renderSuperstarListFromFirebase(data.availableRoster);
@@ -916,6 +1009,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 selectedRoster: selectedRosterValue,
                 brandsConfig: newBrandsConfig,
                 availableRoster: superstars,
+                teams: teamsOfRoster().map(t => ({ id: t.id, name: window.TagTeams.displayName(t), members: t.members.map(m => ({ name: m.name, img: m.img || '', sex: m.sex || 'man', tier: m.tier || 'mid' })) }))
+                    .filter(t => t.members.every(m => superstars.some(s => s.name === m.name))),
                 currentTurn: userId,
                 players: updatedPlayers
             });
@@ -961,4 +1056,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     initRosterPicker();
     updateTurnBanner();
     updateRosterCount();
+});
+
+
+// Men / Women / Teams, and the tag team manager
+document.addEventListener('click', (e) => {
+    const vb = e.target.closest('#mp-view button');
+    if (vb) {
+        poolView = vb.dataset.v;
+        document.querySelectorAll('#mp-view button').forEach(b => b.classList.toggle('on', b === vb));
+        renderSuperstarList();
+        updateRosterCount();
+        return;
+    }
+    if (e.target.closest('#btn-teams')) openTeamsManager();
 });

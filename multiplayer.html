@@ -24,6 +24,7 @@
       <a href="/">Home</a>
       <a href="tools">Draft</a>
       <a href="matchcard-generator">Match Cards</a>
+      <a href="story">Story</a>
       <a href="rosters">Rosters</a>
       <a href="multiplayer" class="on">Multiplayer</a>
     </nav>
@@ -44,6 +45,7 @@
           <div class="game-grid" id="mp-roster-grid" role="radiogroup" aria-label="Roster"></div>
           <input type="hidden" id="mp-roster-select" value="">
         </div>
+        <div class="mp-teams"><span class="hint" id="mp-team-info">Tag teams are drafted together, like one superstar.</span><button type="button" class="btn btn-steel btn-sm" id="btn-teams" disabled>Tag teams</button></div>
         <button class="btn btn-primary btn-lg mp-wide" id="btn-host" disabled>Host a draft</button>
         <div class="mp-or"><span>or</span></div>
         <div class="mp-join">
@@ -101,6 +103,7 @@
         <section class="panel roster-pool">
           <div class="ph"><span class="grow">Available superstars</span><span id="roster-count" class="count">0</span></div>
           <div class="pool-tools">
+            <div class="seg" id="mp-view"><button type="button" data-v="all" class="on">All</button><button type="button" data-v="man">Men</button><button type="button" data-v="woman">Women</button><button type="button" data-v="teams">Teams</button></div>
             <input type="text" id="search-input" class="field" placeholder="Search..." autocomplete="off">
           </div>
           <div id="superstar-list" class="cards-grid"></div>
@@ -141,6 +144,7 @@
   </div>
 
   <script src="hardcore.js"></script>
+  <script src="tagteams.js"></script>
   <script type="module" src="multiplayer.js"></script>
 </html>  <script src="consent.js" defer></script>
 

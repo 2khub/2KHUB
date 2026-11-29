@@ -140,7 +140,7 @@
   // ---------------------------------------------------------------- rosters
   // A roster is one JSON file: {format:'2uhub-roster', id, name, author, description, superstars:[{name,img,sex,tier}]}.
   // The all-time roster (data/rosters/all_time_roster.json) feeds the name suggestions. Rosters people make are kept
-  // in this browser ("My rosters") and can be shared through the roster community (rosters.html).
+  // in this browser ("My rosters") and can be shared through the roster community (rosters).
   var LIB_KEY = '2uhub_rosters';
   var IMG_OK = /^images\/[\w .\-]+\.(png|jpe?g|webp)$/i;
   var DATA_OK = /^data:image\/png;base64,[A-Za-z0-9+\/=]+$/;
@@ -291,6 +291,54 @@
     return (h >>> 0) / 4294967295;
   }
 
+  // A chosen photo, cut square, shrunk and blown back up with hard edges: it looks like the pixel portraits and stays small (about 5 KB).
+  // -> Promise<dataURL>
+  function photoToSprite(file, size) {
+    size = size || 96;
+    return new Promise(function (resolve, reject) {
+      if (!file || !/^image\//.test(file.type)) { reject(new Error('That file is not a picture.')); return; }
+      var fr = new FileReader();
+      fr.onerror = function () { reject(new Error('Could not read that file.')); };
+      fr.onload = function () {
+        var im = new Image();
+        im.onerror = function () { reject(new Error('Could not read that picture.')); };
+        im.onload = function () {
+          var side = Math.min(im.width, im.height), sx = (im.width - side) / 2, sy = (im.height - side) * 0.2;
+          var small = document.createElement('canvas'); small.width = small.height = 32;
+          var sc = small.getContext('2d'); sc.imageSmoothingEnabled = true; sc.drawImage(im, sx, sy, side, side, 0, 0, 32, 32);
+          var big = document.createElement('canvas'); big.width = big.height = size;
+          var bc = big.getContext('2d'); bc.imageSmoothingEnabled = false; bc.drawImage(small, 0, 0, size, size);
+          resolve(big.toDataURL('image/png'));
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  // a cover (show, PPV, title): the whole picture, smoothly scaled down to at most max pixels on the long side
+  function photoToCover(file, max) {
+    max = max || 900;
+    return new Promise(function (resolve, reject) {
+      if (!file || !/^image\//.test(file.type)) { reject(new Error('That file is not a picture.')); return; }
+      var fr = new FileReader();
+      fr.onerror = function () { reject(new Error('Could not read that file.')); };
+      fr.onload = function () {
+        var im = new Image();
+        im.onerror = function () { reject(new Error('Could not read that picture.')); };
+        im.onload = function () {
+          var k = Math.min(1, max / Math.max(im.width, im.height)), w = Math.max(1, Math.round(im.width * k)), h = Math.max(1, Math.round(im.height * k));
+          var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          var cx = cv.getContext('2d'); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(im, 0, 0, w, h);
+          var url = cv.toDataURL('image/webp', 0.92);
+          resolve(/^data:image\/webp/.test(url) ? url : cv.toDataURL('image/png'));
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
   function shuffle(arr) {
     for (var i = arr.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
@@ -308,6 +356,88 @@
     t.dataset.fb = '2'; t.src = FALLBACK_IMG;
   }, true);
 
+  // transition card between the site and Universe Mode: the universe, its brand, the current show and the week
+  var LS_KEY = '2uhub_loadscreen';
+  var LS_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var LS_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  function isTrackerHref(h) { return /(^|\/)tracker(\.html)?([?#]|$)/i.test(h || ''); }
+  function onTrackerPage() { return /(^|\/)tracker(\.html)?$/i.test(location.pathname); }
+  // what the card says, read from the saved universe
+  function universeCard() {
+    var U = jget('2uhub_universe', null), out = { name: 'New universe', color: '#dd2230', show: '', day: '', when: 'Set up your shows, roster and titles', stats: [] };
+    if (!U || !U.shows) return out;
+    out.name = U.name || 'My Universe';
+    if (!U.setup) { out.when = 'Set up your universe'; return out; }
+    var cur = U.cur || { n: 0, i: 0 }, n = cur.n || 0, list = [];
+    U.shows.forEach(function (s, i) { list.push({ name: s.name, color: s.color, day: s.day || 0, o: i, ppv: false }); });
+    (U.ppvs || []).forEach(function (p, i) { if (p.at === n) list.push({ name: p.name, color: p.color, day: p.day || 0, o: 100 + i, ppv: true }); });
+    list.sort(function (a, b) { return (a.day - b.day) || (a.o - b.o); });
+    var sh = list[Math.max(0, Math.min(list.length - 1, cur.i || 0))];
+    if (sh) { out.show = sh.name + (sh.ppv ? ' (PPV)' : ''); out.color = sh.color || out.color; out.day = LS_DAYS[sh.day] || ''; }
+    out.when = 'Year ' + (Math.floor(n / 48) + 1) + ' · ' + LS_MON[Math.floor((n % 48) / 4)] + ' · Week ' + ((n % 4) + 1);
+    out.stats = [[U.shows.length, 'weekly shows'], [(U.wrestlers || []).length, 'superstars'], [(U.titles || []).length, 'titles']];
+    var abs = n * 7 + (sh ? sh.day : 0), next = (U.ppvs || []).map(function (p) { return { p: p, d: p.at * 7 + (p.day || 0) - abs }; }).filter(function (x) { return x.d > 0; }).sort(function (a, b) { return a.d - b.d; })[0];
+    if (next) out.next = next.p.name + ' in ' + next.d + (next.d === 1 ? ' day' : ' days');
+    return out;
+  }
+  function loadScreenEl(kicker) {
+    var c = universeCard(), el = document.createElement('div');
+    el.className = 'ls';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-label', kicker + ': ' + c.name);
+    el.style.setProperty('--c', c.color);
+    el.innerHTML = '<div class="ls-card"><img class="ls-logo" src="' + LOGO + '" alt="2UHub"><div class="ls-kicker">' + esc(kicker) + '</div><div class="ls-name">' + esc(c.name) + '</div><div class="ls-rule"></div>' +
+      (c.show ? '<div class="ls-show"><i></i><b>' + esc(c.show) + '</b><span>' + esc(c.day) + '</span></div>' : '') +
+      '<div class="ls-when">' + esc(c.when) + '</div>' +
+      (c.stats.length ? '<div class="ls-stats">' + c.stats.map(function (s) { return '<span><b>' + s[0] + '</b> ' + s[1] + '</span>'; }).join('') + (c.next ? '<span>Next PPV: <b>' + esc(c.next) + '</b></span>' : '') + '</div>' : '') +
+      '<div class="ls-load"><div class="ls-bar"><i></i></div><div class="ls-row"><span class="ls-msg">Loading</span><b class="ls-pct">0%</b></div></div></div>';
+    document.body.appendChild(el);
+    return el;
+  }
+  function lsSet(el, v, msg) {
+    el.querySelector('.ls-bar i').style.width = v + '%';
+    el.querySelector('.ls-pct').textContent = Math.round(v) + '%';
+    if (msg) el.querySelector('.ls-msg').textContent = msg;
+  }
+  // the bar fills in about 1.5 seconds, the card then holds a moment on the other page: about 2.5 seconds in all: it eases, stalls a little and finishes
+  function loadScreen(mode, onDone) {
+    var inn = mode === 'in', el = loadScreenEl(inn ? 'Universe Mode' : 'Universe saved'), t0 = 0;
+    var total = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 400 : (inn ? 1500 : 900);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('show'); }); });
+    function frame(ts) {
+      if (!t0) t0 = ts;
+      var f = Math.min(1, (ts - t0) / total), v;
+      if (f < .3) v = f / .3 * 38; else if (f < .5) v = 38 + (f - .3) / .2 * 8; else if (f < .85) v = 46 + (f - .5) / .35 * 46; else v = 92 + (f - .85) / .15 * 8;
+      lsSet(el, v, f >= 1 ? 'Ready' : f < .35 ? 'Loading' : f < .7 ? (inn ? 'Setting up the shows' : 'Saving') : (inn ? 'Almost there' : 'Almost there'));
+      if (f < 1) requestAnimationFrame(frame); else setTimeout(onDone, 120);
+    }
+    requestAnimationFrame(frame);
+  }
+  // arriving in Universe Mode: the card is already up, then it fades away
+  (function () {
+    var flag = null;
+    try { flag = sessionStorage.getItem(LS_KEY); sessionStorage.removeItem(LS_KEY); } catch (e) {}
+    document.documentElement.classList.remove('ls-boot');
+    if (flag !== 'in' || !onTrackerPage()) return;
+    var el = loadScreenEl('Universe Mode');
+    lsSet(el, 100, 'Ready');
+    el.classList.add('show', 'boot');
+    setTimeout(function () { el.classList.add('out'); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 470); }, 350);
+  })();
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var href = a.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#' || a.target === '_blank' || /^(https?:|mailto:|tel:|javascript:)/i.test(href) || a.hasAttribute('download')) return;
+    var inn = isTrackerHref(href), here = onTrackerPage();
+    if ((inn && here) || (!inn && !here)) return;
+    e.preventDefault();
+    if (document.querySelector('.ls')) return;
+    if (inn) { try { sessionStorage.setItem(LS_KEY, 'in'); } catch (x) {} }
+    loadScreen(inn ? 'in' : 'out', function () { window.location.assign(a.href); });
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) document.querySelectorAll('.ls').forEach(function (n) { n.remove(); }); });
+
   // page exit fade for internal links
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
@@ -323,7 +453,7 @@
   window.addEventListener('pageshow', function () { document.body.classList.remove('page-exit'); });
 
   window.HC = {
-    FALLBACK_IMG: FALLBACK_IMG, LOGO: LOGO, px: px, crispImages: crispImages, DEFAULT_BRANDS: DEFAULT_BRANDS, TIERS: TIERS,
+    FALLBACK_IMG: FALLBACK_IMG, photoToSprite: photoToSprite, photoToCover: photoToCover, LOGO: LOGO, px: px, crispImages: crispImages, DEFAULT_BRANDS: DEFAULT_BRANDS, TIERS: TIERS,
     esc: esc, sget: sget, sset: sset, sdel: sdel, jget: jget, jset: jset,
     toast: toast, openModal: openModal, confirm: confirmBox,
     loadRoster: loadRoster, recentRosters: recentRosters, loadMyRosterList: loadMyRosterList, touchRecent: touchRecent, buildPool: buildPool, currentRosterId: currentRosterId,

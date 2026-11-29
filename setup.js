@@ -1,5 +1,5 @@
 /* Draft Setup page logic: game, superstar pool, tag teams, shows, style.
-   Saves the chosen setup, then hands off to draft.html. */
+   Saves the chosen setup, then hands off to draft. */
 (function () {
   'use strict';
   var HC = window.HC, TT = window.TagTeams;
@@ -9,6 +9,9 @@
   var MAX_SHOWS = 4, MIN_SHOWS = 2;
 
   var saved = HC.jget('2khub_setup', null);
+  // opened from the universe tracker: its weekly shows are the draft teams and the result goes back to it
+  var fromTr = new URLSearchParams(location.search).get('for') === 'tracker' ? HC.jget('trDraft', null, true) : null;
+  if (fromTr && !(Array.isArray(fromTr.shows) && fromTr.shows.length >= 2)) fromTr = null;
   var st = {
     rosterId: (saved && saved.rosterId) || '',
     shows: [],
@@ -51,7 +54,7 @@
       var r = byId[id];
       return '<button type="button" class="game-tile' + (r.id === st.rosterId ? ' on' : '') + '" data-id="' + esc(r.id) + '" role="radio" aria-checked="' + (r.id === st.rosterId) + '">' +
         '<span>' + esc(r.name) + '</span></button>';
-    }).join('') + '<a class="browse-tile" href="rosters?for=draft"><span>+ Browse rosters</span></a>';
+    }).join('') + '<a class="browse-tile" href="rosters?for=draft' + (fromTr ? '&back=tracker' : '') + '"><span>+ Browse rosters</span></a>';
   }
 
   // no roster picked yet: the page stays usable and says what to do
@@ -78,7 +81,7 @@
         (saved.excluded || []).forEach(function (k) { st.excluded[k] = 1; });
         st.custom = Array.isArray(saved.custom) ? saved.custom : [];
       }
-      if (same && saved.shows && saved.shows.length >= MIN_SHOWS) {
+      if (!fromTr && same && saved.shows && saved.shows.length >= MIN_SHOWS) {
         st.shows = saved.shows.slice(0, MAX_SHOWS).map(function (s) { return { id: s.id || newShowId(), name: s.name, color: s.color }; });
       } else {
         defaultShows();
@@ -169,7 +172,7 @@
         '<div class="team-members">' + (out.length ? 'Not in your pool: ' + esc(out.map(function (m) { return m.name; }).join(', ')) : t.members.map(function (m) { return esc(m.name); }).join(' · ')) + '</div></div>' +
         '<button type="button" class="icon-btn edit" data-act="team-edit" title="Edit team" aria-label="Edit team">&#9998;</button>' +
         '<button type="button" class="icon-btn" data-act="team-del" title="Delete team" aria-label="Delete team">&times;</button></div>';
-    }).join('') : '<div class="empty-note">No tag teams yet. Press <b>+ Create tag team</b> to make your first one.</div>';
+    }).join('') : '<div class="empty-note">No teams yet. Press <b>+ Create team or faction</b> to make your first one: a tag team has 2 superstars, a faction 3 or more. They are drafted together.</div>';
   }
   $('team-new').addEventListener('click', function () {
     if (!rosterInfo) return;
@@ -184,7 +187,7 @@
     if (btn.dataset.act === 'team-edit') {
       TT.openBuilder({ rosterId: st.rosterId, pool: inPool(), team: t, onSave: function () { renderTeams(); renderSummary(); } });
     } else {
-      HC.confirm({ title: 'Delete tag team?', message: 'Delete "' + TT.displayName(t) + '"? The superstars themselves are not affected.', okLabel: 'Delete', kind: 'danger' }).then(function (ok) {
+      HC.confirm({ title: 'Delete team?', message: 'Delete "' + TT.displayName(t) + '"? The superstars themselves are not affected.', okLabel: 'Delete', kind: 'danger' }).then(function (ok) {
         if (ok) { TT.remove(st.rosterId, t.id); renderTeams(); renderSummary(); }
       });
     }
@@ -192,11 +195,18 @@
 
   // ---------- 4: shows ----------
   function defaultShows() {
+    if (fromTr) { st.shows = fromTr.shows.slice(0, MAX_SHOWS).map(function (s) { return { id: s.id, name: s.name, color: s.color }; }); return; }
     st.shows = HC.DEFAULT_BRANDS.slice(0, MAX_SHOWS).map(function (b) { return { id: newShowId(), name: b.name, color: b.color }; });
     while (st.shows.length < MIN_SHOWS) st.shows.push({ id: newShowId(), name: 'Show ' + (st.shows.length + 1), color: PALETTE[st.shows.length] });
   }
 
   function renderShows() {
+    if (fromTr) {
+      $('show-grid').innerHTML = st.shows.map(function (s, i) {
+        return '<div class="show-card" style="--c:' + esc(s.color) + '"><div class="show-top"><span class="show-n">Show ' + (i + 1) + '</span></div><b class="show-ro">' + esc(s.name) + '</b></div>';
+      }).join('');
+      return;
+    }
     var html = st.shows.map(function (s, i) {
       var sw = PALETTE.map(function (c) {
         return '<button type="button" class="swatch' + (c.toLowerCase() === String(s.color).toLowerCase() ? ' on' : '') + '" style="--s:' + c + '" data-c="' + c + '" aria-label="Color ' + c + '"></button>';
@@ -273,7 +283,7 @@
     var teams = TT.list(st.rosterId).length;
     var style = st.mode === 'turns' ? 'Take turns' : 'Free draft';
     $('summary').innerHTML = '<b>' + esc(rosterName()) + '</b> · ' + n + ' in pool · ' + st.shows.length + ' shows · ' + style +
-      (teams ? ' · ' + teams + ' tag team' + (teams === 1 ? '' : 's') : '') + (st.cap ? ' · ' + st.cap + ' per show' : '');
+      (teams ? ' · ' + teams + ' team' + (teams === 1 ? '' : 's') : '') + (st.cap ? ' · ' + st.cap + ' per show' : '');
   }
 
   function cleanShows() {
@@ -301,7 +311,8 @@
       randomFirst: st.randomFirst,
       cap: st.cap,
       excluded: Object.keys(st.excluded),
-      custom: st.custom
+      custom: st.custom,
+      forTracker: !!fromTr
     };
     HC.jset('2khub_setup', setup);
     HC.jset('draftSetup', setup, true);
@@ -339,6 +350,18 @@
   }
 
   // ---------- boot ----------
+  if (fromTr) {
+    var ban = document.createElement('div');
+    ban.className = 'resume panel';
+    ban.innerHTML = '<div class="resume-txt"><b>Drafting for ' + esc(fromTr.name || 'your universe') + '</b><span>Your weekly shows are the teams. When the draft is finished, send it back to the tracker.</span></div>' +
+      '<div class="resume-btns"><a class="btn btn-steel btn-sm" href="tracker.html">Back to tracker</a></div>';
+    var host = $('resume');
+    host.parentNode.insertBefore(ban, host);
+    $('s4').textContent = 'Your weekly shows';
+    $('reset-shows').hidden = true;
+    var fine = document.querySelector('#show-grid + .fine');
+    if (fine) fine.textContent = 'These come from your universe. Superstars get drafted onto them.';
+  }
   renderStyle();
   initResume();
   HC.loadMyRosterList().then(function (list) {

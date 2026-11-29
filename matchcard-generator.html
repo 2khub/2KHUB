@@ -39,12 +39,28 @@
 </head>
 <body class="hc mc-page">
 
-  <header class="hc-header" role="banner">
+  <aside class="tr-nav" aria-label="Site">
     <a href="/" class="hc-logo" aria-label="2UHub home"><img src="images/px/logo.png" alt="2UHub – Match Card Generator logo"></a>
-    <h1 class="page-title">Match Card Maker</h1>
-    <div class="hc-header-actions">
-      <a class="btn btn-steel btn-sm" href="tools">Draft</a>
-      <a class="btn btn-support btn-sm hide-sm" href="https://buymeacoffee.com/2khub" target="_blank" rel="noopener">Support</a>
+    <nav class="tr-links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="tools">Draft</a>
+      <a href="matchcard-generator" class="on">Match Cards</a>
+      <a href="story">Story</a>
+      <a href="rosters">Rosters</a>
+      <a href="multiplayer">Multiplayer</a>
+    </nav>
+    <a class="btn btn-support btn-sm tr-support" href="https://buymeacoffee.com/2khub" target="_blank" rel="noopener">Support 2UHub</a>
+  </aside>
+
+  <div class="tr-shell">
+  <header class="hc-header tr-top" role="banner">
+    <div class="tr-bar">
+      <h1 class="tr-name">Match Card Maker</h1>
+      <nav class="tr-tabs mc-top-actions" aria-label="Card actions">
+        <button type="button" data-act="add-match">+ Add match</button>
+        <button type="button" data-act="clear-card">Clear card</button>
+        <button type="button" class="on" data-act="download">Download match card</button>
+      </nav>
     </div>
   </header>
 
@@ -114,6 +130,8 @@
     <span class="gap"></span>
     <button type="button" class="btn btn-primary" id="download" data-act="download">Download match card</button>
   </footer>
+
+  </div>
 
   <div id="mc-export-board" class="mcx-board" aria-hidden="true"></div>
 

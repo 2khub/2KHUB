@@ -695,7 +695,8 @@
     if (ev) { ev.titleName = t.value; save(); }
   });
   $('show-name').addEventListener('input', function (e) { S.showName = e.target.value; save(); });
-  $('show-color').addEventListener('input', function (e) { S.color = e.target.value; save(); });
+  function paintBar() { var bar = document.querySelector('.card-bar'); if (bar) bar.style.setProperty('--c', S.color); }
+  $('show-color').addEventListener('input', function (e) { S.color = e.target.value; paintBar(); save(); });
 
   // drag & drop (desktop)
   var dragData = null;
@@ -751,7 +752,7 @@
   if (picked && typeof picked === 'string') { HC.sdel('2uhub_mc_roster'); S.rosterId = picked; S.rosterName = ''; S.roster = []; S.mode = 'roster'; }
   if (S.mode === 'roster' && !S.rosterId) S.mode = '';
   $('show-name').value = S.showName;
-  $('show-color').value = S.color;
+  $('show-color').value = S.color; paintBar();
   render();
   if (S.rosterId) loadRoster(S.rosterId);
 })();

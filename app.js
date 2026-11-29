@@ -1,5 +1,5 @@
 /* 2UHub Draft board.
-   Setup comes from tools.html (sessionStorage 'draftSetup'); progress autosaves to localStorage
+   Setup comes from tools (sessionStorage 'draftSetup'); progress autosaves to localStorage
    so a refresh never loses a draft. Requires hardcore.js + tagteams.js. */
 (function () {
   'use strict';
@@ -29,6 +29,15 @@
   function byName(a, b) { return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); }
   function key(s) { return HC.keyOf(s.name); }
   function showById(id) { for (var i = 0; i < S.shows.length; i++) if (S.shows[i].id === id) return S.shows[i]; return null; }
+  // Tag teams are drafted together: a superstar whose team is still whole in the pool cannot be picked alone (not by hand, not at random, not by the auto-draft).
+  function wholeTeams() {
+    return TT.list(S.rosterId).filter(function (t) { return t.members.every(function (m) { return !!poolFind(HC.keyOf(m.name)); }); });
+  }
+  function lockedKeys() {
+    var out = {};
+    wholeTeams().forEach(function (t) { t.members.forEach(function (m) { out[HC.keyOf(m.name)] = 1; }); });
+    return out;
+  }
   function poolFind(k) { for (var i = 0; i < S.pool.length; i++) if (key(S.pool[i]) === k) return S.pool[i]; return null; }
   function totalPicks() { var n = 0; S.shows.forEach(function (sh) { n += S.picks[sh.id].length; }); return n; }
   function slim(s) { return { name: s.name, img: s.img, sex: s.sex, tier: s.tier }; }
@@ -47,17 +56,19 @@
       .slice(0, 4).map(function (s, i) { return { id: s.id || 'show' + i + Date.now().toString(36), name: s.name, color: s.color }; });
     var order = shows.map(function (s) { return s.id; });
     if (setup.mode === 'turns' && setup.randomFirst) HC.shuffle(order);
-    var picks = {};
+    var picks = {}, lockedKeys = {};
     shows.forEach(function (s) { picks[s.id] = []; });
+    (setup.locked || []).forEach(function (l) { if (picks[l.showId]) { picks[l.showId].push(slim(l)); lockedKeys[HC.keyOf(l.name)] = 1; } });
     return {
-      v: 2, setupId: setup.setupId || Date.now(),
+      redraft: setup.redraft || null, lockedList: setup.locked || [], lockedKeys: lockedKeys, eventId: setup.eventId || '',
+      v: 2, setupId: setup.setupId || Date.now(), forTracker: !!setup.forTracker,
       rosterId: data.id, rosterName: setup.rosterName || data.id,
       mode: setup.mode === 'turns' ? 'turns' : 'free',
       order: setup.order === 'snake' ? 'snake' : 'alt',
       cap: setup.cap || 0,
       excluded: setup.excluded || [], custom: setup.custom || [],
       shows: shows, turnOrder: order, turn: { round: 1, pos: 0 },
-      pool: HC.buildPool(data, setup).map(slim).sort(byName),
+      pool: HC.buildPool(data, setup).map(slim).filter(function (x) { return !lockedKeys[HC.keyOf(x.name)]; }).sort(byName),
       picks: picks, history: []
     };
   }
@@ -105,9 +116,9 @@
 
   // ------------------------------------------------------------------ pool / selection
   function filteredPool() {
-    var q = UI.q.trim().toLowerCase();
+    var q = UI.q.trim().toLowerCase(), locked = lockedKeys();
     var list = S.pool.filter(function (s) {
-      return (!q || s.name.toLowerCase().indexOf(q) >= 0) && (UI.view === 'man' ? s.sex === 'man' : UI.view === 'woman' ? s.sex === 'woman' : true);
+      return !locked[key(s)] && (!q || s.name.toLowerCase().indexOf(q) >= 0) && (UI.view === 'man' ? s.sex === 'man' : UI.view === 'woman' ? s.sex === 'woman' : true);
     });
     list.sort(function (a, b) { return (TIERS[b.tier].rank - TIERS[a.tier].rank) || byName(a, b); });
     return list;
@@ -138,6 +149,12 @@
     if (!show) { HC.toast('Pick a show to draft to.', 'warning'); return null; }
     var members = keys.map(poolFind);
     if (members.some(function (m) { return !m; })) { HC.toast('That pick is no longer available.', 'warning'); renderAll(); return null; }
+    var lk = lockedKeys();
+    if (keys.some(function (k) { return lk[k]; })) {
+      var whole = wholeTeams().filter(function (t) { return t.members.every(function (m) { return keys.indexOf(HC.keyOf(m.name)) >= 0; }); });
+      var covered = {}; whole.forEach(function (t) { t.members.forEach(function (m) { covered[HC.keyOf(m.name)] = 1; }); });
+      if (keys.some(function (k) { return lk[k] && !covered[k]; })) { HC.toast('That superstar is in a team. Draft the team together.', 'warning'); return null; }
+    }
     if (S.mode === 'turns') {
       var c = clock();
       if (!c) { HC.toast('The draft is complete.', 'warning'); return null; }
@@ -214,16 +231,25 @@
   }
 
   function release(showId, k) {
+    if (S.lockedKeys && S.lockedKeys[k]) return;
     var arr = S.picks[showId] || [];
-    for (var i = 0; i < arr.length; i++) {
-      if (key(arr[i]) === k) {
-        S.pool.push(arr[i]); S.pool.sort(byName);
-        UI.sel = k;
-        arr.splice(i, 1);
-        save(); renderAll();
-        return;
+    // a team drafted together goes back together
+    var ks = [k];
+    TT.list(S.rosterId).forEach(function (t) {
+      var tk = t.members.map(function (m) { return HC.keyOf(m.name); });
+      if (tk.indexOf(k) >= 0 && tk.every(function (x) { return arr.some(function (a) { return key(a) === x; }); })) ks = tk;
+    });
+    var moved = 0;
+    ks.forEach(function (kk) {
+      for (var i = 0; i < arr.length; i++) {
+        if (key(arr[i]) === kk) { S.pool.push(arr[i]); arr.splice(i, 1); moved++; break; }
       }
-    }
+    });
+    if (!moved) return;
+    S.pool.sort(byName);
+    UI.sel = k;
+    save(); renderAll();
+    if (ks.length > 1) HC.toast('The team went back to the pool together.', 'info');
   }
 
   // which show should a random pick go to?
@@ -245,8 +271,19 @@
     if (UI.view === 'teams') UI.view = 'all';
     var cands = filteredPool();
     UI.view = saved;
-    if (!cands.length) { HC.toast('No superstars match the current filter.', 'warning'); return; }
-    draftKeys([key(cands[Math.floor(Math.random() * cands.length)])], tid, null, true);
+    // the choices: single superstars, and tag teams that are still whole (a team is one pick)
+    var units = cands.map(function (s) { return { keys: [key(s)], label: null }; }), q = UI.q.trim().toLowerCase();
+    wholeTeams().forEach(function (t) {
+      var ks = t.members.map(function (m) { return HC.keyOf(m.name); });
+      if ((saved === 'man' || saved === 'woman') && !ks.every(function (k) { return poolFind(k).sex === saved; })) return;
+      if (q && TT.displayName(t).toLowerCase().indexOf(q) < 0 && !t.members.some(function (m) { return m.name.toLowerCase().indexOf(q) >= 0; })) return;
+      units.push({ keys: ks, label: TT.displayName(t) });
+    });
+    if (!units.length) { HC.toast('No superstars match the current filter.', 'warning'); return; }
+    units = units.filter(function (u) { return !showFull(tid, u.keys.length); });
+    if (!units.length) { HC.toast('Nobody fits in the roster that is picking.', 'warning'); return; }
+    var pickU = units[Math.floor(Math.random() * units.length)];
+    draftKeys(pickU.keys, tid, pickU.label, true);
   }
 
   function autoDraft() {
@@ -254,24 +291,31 @@
     if (!S.pool.length) { HC.toast('The pool is empty.', 'info'); return; }
     HC.confirm({
       title: 'Auto-draft the rest?',
-      message: 'Shuffles the remaining ' + S.pool.length + ' superstars across your shows, keeping tiers and men/women balanced. You can undo it.',
+      message: 'Shuffles the remaining ' + S.pool.length + ' superstars across your shows, keeping tiers and men/women balanced. Tag teams stay together. You can undo it.',
       okLabel: 'Auto-draft'
     }).then(function (ok) {
       if (!ok) return;
-      var groups = {};
-      S.pool.forEach(function (s) { var g = s.sex + '-' + s.tier; (groups[g] = groups[g] || []).push(s); });
+      // tag teams that are still whole are dealt as one unit
+      var units = [], inTeam = {}, groups = {};
+      wholeTeams().forEach(function (t) { var ms = t.members.map(function (m) { return poolFind(HC.keyOf(m.name)); }); units.push({ members: ms }); ms.forEach(function (m) { inTeam[key(m)] = 1; }); });
+      S.pool.forEach(function (s) { if (!inTeam[key(s)]) units.push({ members: [s] }); });
+      units.forEach(function (u) {
+        var lead = u.members.slice().sort(function (a, b) { return TIERS[b.tier].rank - TIERS[a.tier].rank; })[0], g = lead.sex + '-' + lead.tier;
+        (groups[g] = groups[g] || []).push(u);
+      });
       var list = [];
       ['man-high', 'woman-high', 'man-mid', 'woman-mid', 'man-low', 'woman-low'].forEach(function (g) { if (groups[g]) list = list.concat(HC.shuffle(groups[g])); });
       var ids = S.mode === 'turns' ? S.turnOrder.slice() : S.shows.map(function (s) { return s.id; });
       var cnt = counts(), idx = 0, bulk = [];
       var c0 = clock();
       if (c0) idx = Math.max(0, ids.indexOf(c0.showId));
-      list.forEach(function (s) {
+      list.forEach(function (u) {
+        var n = u.members.length;
         for (var t = 0; t < ids.length; t++) {
           var sid = ids[(idx + t) % ids.length];
-          if (!S.cap || cnt[sid] < S.cap) {
-            S.picks[sid].push(s); cnt[sid]++;
-            bulk.push({ showId: sid, key: key(s) });
+          if (!S.cap || cnt[sid] + n <= S.cap) {
+            u.members.forEach(function (s) { S.picks[sid].push(s); bulk.push({ showId: sid, key: key(s) }); });
+            cnt[sid] += n;
             idx = (idx + t + 1) % ids.length;
             return;
           }
@@ -287,12 +331,13 @@
     });
   }
 
+  function redraftData(src) { return { id: src.rosterId, name: src.rosterName, roster: HC.normalizeRoster(src.redraft.pool) }; }
   function resetDraft() {
     flushTV();
     HC.confirm({ title: 'Reset the draft?', message: 'Every superstar goes back to the pool and your picks are cleared.', okLabel: 'Reset', kind: 'danger' }).then(function (ok) {
       if (!ok) return;
-      HC.loadRoster(S.rosterId).then(function (data) {
-        var setup = { setupId: S.setupId, rosterName: S.rosterName, shows: S.shows, mode: S.mode, order: S.order, cap: S.cap, randomFirst: false, excluded: S.excluded, custom: S.custom };
+      (S.redraft ? Promise.resolve(redraftData(S)) : HC.loadRoster(S.rosterId)).then(function (data) {
+        var setup = { setupId: S.setupId, rosterName: S.rosterName, shows: S.shows, mode: S.mode, order: S.order, cap: S.cap, randomFirst: false, excluded: S.excluded, custom: S.custom, forTracker: S.forTracker, eventId: S.eventId, redraft: S.redraft, locked: S.lockedList };
         var order = S.turnOrder.slice();
         S = newState(setup, data);
         S.turnOrder = order;
@@ -356,7 +401,7 @@
         $('tv-cards').innerHTML = members.slice(0, 4).map(cardHTML).join('');
         tv.classList.add('multi');
       }
-      $('tv-k').textContent = members.length > 1 ? 'Tag team' : 'Your pick';
+      $('tv-k').textContent = members.length > 2 ? 'Faction' : members.length > 1 ? 'Tag team' : 'Your pick';
       $('tv-name').textContent = label || members.map(function (m) { return m.name; }).join(' & ');
       done();
       tvHide = setTimeout(hideTV, 2200);
@@ -430,8 +475,8 @@
       $('pool-count').textContent = teams.length + ' team' + (teams.length === 1 ? '' : 's');
       if (UI.selTeam && !teams.some(function (t) { return t.id === UI.selTeam; })) UI.selTeam = null;
       if (!UI.selTeam && teams.length) UI.selTeam = teams[0].id;
-      el.innerHTML = '<div class="pool-new"><button type="button" class="btn btn-primary btn-sm" data-act="team-new">+ New tag team</button></div>' +
-        (teams.length ? teams.map(teamRowHTML).join('') : '<div class="empty"><b>No tag teams yet</b>Pick 2 or more superstars, name the team, and draft them together.</div>');
+      el.innerHTML = '<div class="pool-new"><button type="button" class="btn btn-primary btn-sm" data-act="team-new">+ New team or faction</button></div>' +
+        (teams.length ? teams.map(teamRowHTML).join('') : '<div class="empty"><b>No teams yet</b>Pick 2 or more superstars, name the team (3 or more is a faction), and draft them together.</div>');
       return;
     }
     var list = filteredPool();
@@ -441,7 +486,7 @@
         (S.pool.length ? 'Try clearing the search.' : 'Everyone has been drafted. Press Finalize draft to see your results.') + '</div>';
       return;
     }
-    if (!UI.sel || !poolFind(UI.sel)) UI.sel = key(list[0]);
+    if (!UI.sel || !list.some(function (s) { return key(s) === UI.sel; })) UI.sel = key(list[0]);
     el.innerHTML = list.map(function (s) {
       var k = key(s);
       return '<div class="row t-' + s.tier + (k === UI.sel ? ' sel' : '') + '" role="listitem" draggable="true" data-k="' + esc(k) + '">' +
@@ -501,7 +546,7 @@
       list += '<li class="slot' + (p ? ' filled' : '') + (isFresh ? ' fresh' : '') + '"><span class="ord">' + ord(i + 1) + '</span>' +
         '<span class="nm">' + (p ? esc(p.name) : '') + '</span>' +
         (p ? '<span class="tg">' + TIERS[p.tier].short + '</span>' : '') +
-        (p && S.mode === 'free' ? '<button type="button" class="rel" data-act="release" data-show="' + sh.id + '" data-k="' + esc(key(p)) + '" title="Return to pool" aria-label="Return ' + esc(p.name) + ' to pool">&times;</button>' : '') + '</li>';
+        (p && S.mode === 'free' && !(S.lockedKeys && S.lockedKeys[key(p)]) ? '<button type="button" class="rel" data-act="release" data-show="' + sh.id + '" data-k="' + esc(key(p)) + '" title="Return to pool" aria-label="Return ' + esc(p.name) + ' to pool">&times;</button>' : '') + '</li>';
     }
     var flag = S.mode === 'turns' && c && c.showId === sh.id ? '<span class="sp-flag clock">On the clock</span>' : '';
     return '<div class="show-panel' + (c && c.showId === sh.id ? ' onclock' : '') + (UI.active === sh.id ? ' viewing' : '') + '" data-show="' + sh.id + '" data-drop="' + sh.id + '" style="--c:' + esc(sh.color) + '">' +
@@ -634,6 +679,18 @@
     XLSX.writeFile(wb, S.rosterId + '_draft_results.xlsx');
   }
 
+  // a draft made for the universe tracker goes back to it
+  function sendToTracker() {
+    HC.jset('2uhub_tr_draft_result', {
+      rosterId: S.rosterId, rosterName: S.rosterName, at: Date.now(), eventId: S.eventId || '',
+      shows: S.shows.map(function (sh) { return { id: sh.id, name: sh.name, members: S.picks[sh.id].map(slim) }; }),
+      pool: S.pool.map(slim),
+      teams: TT.list(S.rosterId).map(function (t) { return { name: TT.displayName(t), members: t.members.map(function (m) { return m.name; }) }; })
+    });
+    HC.sdel('trDraft', true);
+    window.location.href = 'tracker.html';
+  }
+
   function finalize() {
     flushTV();
     if (!totalPicks()) { HC.toast('Draft at least one superstar first.', 'warning'); return; }
@@ -645,8 +702,8 @@
       actions: [
         { label: 'Close', kind: 'steel' },
         { label: 'Export Excel', kind: 'steel', close: false, onClick: function () { exportExcel(); return false; } },
-        { id: 'img', label: 'Download image', kind: 'primary', close: false, onClick: function (h) { downloadImage(h.buttons.img); return false; } }
-      ]
+        { id: 'img', label: 'Download image', kind: S.forTracker ? 'steel' : 'primary', close: false, onClick: function (h) { downloadImage(h.buttons.img); return false; } }
+      ].concat(S.forTracker ? [{ label: 'Send to my universe', kind: 'primary', close: false, onClick: function () { sendToTracker(); return false; } }] : [])
     });
     if (S.pool.length) {
       var note = document.createElement('p');
@@ -741,7 +798,7 @@
       }
       case 'team-del': {
         var td = row2 && TT.find(S.rosterId, row2.dataset.team);
-        if (td) HC.confirm({ title: 'Delete tag team?', message: 'Delete "' + TT.displayName(td) + '"? The wrestlers themselves are not affected.', okLabel: 'Delete', kind: 'danger' }).then(function (ok) {
+        if (td) HC.confirm({ title: 'Delete team?', message: 'Delete "' + TT.displayName(td) + '"? The wrestlers themselves are not affected.', okLabel: 'Delete', kind: 'danger' }).then(function (ok) {
           if (ok) { TT.remove(S.rosterId, td.id); renderAll(); }
         });
         break;
@@ -856,7 +913,7 @@
     var setup = session || HC.jget('2khub_setup', null) || {};
     var rosterId = setup.rosterId || HC.currentRosterId();
     if (!rosterId) { window.location.replace('tools'); return; }   // nothing set up yet: go pick a roster
-    HC.loadRoster(rosterId).then(function (data) {
+    (setup.redraft ? Promise.resolve({ id: rosterId, name: setup.rosterName, roster: HC.normalizeRoster(setup.redraft.pool) }) : HC.loadRoster(rosterId)).then(function (data) {
       S = newState(setup, data);
       start();
     }).catch(function (err) {

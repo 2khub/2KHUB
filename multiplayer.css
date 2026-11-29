@@ -126,3 +126,18 @@
   .pick-box { right: 10px; left: 10px; width: auto; bottom: 76px; }
   .mp-card { margin: 24px auto; }
 }
+
+/* tag teams in the multiplayer draft */
+.mp-teams { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0 14px; }
+.mp-teams .hint { flex: 1; min-width: 200px; color: var(--muted); font-size: 14px; }
+.pool-tools { display: grid; gap: 8px; }
+.pool-tools .seg { display: flex; }
+.pool-tools .seg button { flex: 1 1 auto; padding: 8px 4px; white-space: nowrap; }
+.roster-card.team-card { padding-left: 8px; }
+.roster-card.team-card .team-faces img { width: 40px; height: 40px; margin-left: -8px; outline: 0; }
+.roster-card.team-card .team-faces img:first-child { margin-left: 0; }
+.roster-card.team-card .card-meta { font-size: 13px; white-space: normal; }
+.mp-none { padding: 22px 12px; text-align: center; color: var(--text-2); }
+.mp-tm { display: grid; gap: 8px; }
+.mp-tm-row { display: flex; align-items: center; gap: 10px; padding: 6px 8px; background: var(--surface-2); border: 2px solid var(--border); }
+.mp-tm-nm { flex: 1; min-width: 0; font: 500 15px var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
