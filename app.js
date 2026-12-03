@@ -680,15 +680,36 @@
   }
 
   // a draft made for the universe tracker goes back to it
+  // a draft made outside the tracker can still be sent to the universe of this browser: its shows are matched by name, then by position
+  function universeMap() {
+    if (S.forTracker) return null;
+    var u = HC.jget('2uhub_universe', null);
+    if (!u || !Array.isArray(u.shows) || u.shows.length < 2 || u.shows.length !== S.shows.length) return null;
+    var used = {}, map = {};
+    S.shows.forEach(function (sh) {
+      var f = u.shows.filter(function (x) { return !used[x.id] && String(x.name).toLowerCase() === String(sh.name).toLowerCase(); })[0];
+      if (f) { used[f.id] = 1; map[sh.id] = f.id; }
+    });
+    S.shows.forEach(function (sh) {
+      if (map[sh.id]) return;
+      var f = u.shows.filter(function (x) { return !used[x.id]; })[0];
+      if (f) { used[f.id] = 1; map[sh.id] = f.id; }
+    });
+    return { name: u.name || 'your universe', map: map };
+  }
   function sendToTracker() {
-    HC.jset('2uhub_tr_draft_result', {
-      rosterId: S.rosterId, rosterName: S.rosterName, at: Date.now(), eventId: S.eventId || '',
-      shows: S.shows.map(function (sh) { return { id: sh.id, name: sh.name, members: S.picks[sh.id].map(slim) }; }),
+    var um = universeMap(), go = function () {
+      HC.jset('2uhub_tr_draft_result', {
+        rosterId: S.rosterId, rosterName: S.rosterName, at: Date.now(), eventId: um ? '' : (S.eventId || ''),
+        shows: S.shows.map(function (sh) { return { id: um ? um.map[sh.id] : sh.id, name: sh.name, members: S.picks[sh.id].map(slim) }; }),
       pool: S.pool.map(slim),
       teams: TT.list(S.rosterId).map(function (t) { return { name: TT.displayName(t), members: t.members.map(function (m) { return m.name; }) }; })
-    });
-    HC.sdel('trDraft', true);
-    window.location.href = 'tracker.html';
+      });
+      HC.sdel('trDraft', true);
+      window.location.href = 'tracker.html';
+    };
+    if (!um) return go();
+    HC.confirm({ title: 'Send to ' + um.name + '?', message: 'The roster of the universe becomes this draft: the superstars are placed on the shows they were drafted to.', okLabel: 'Send' }).then(function (ok) { if (ok) go(); });
   }
 
   function finalize() {
@@ -702,8 +723,8 @@
       actions: [
         { label: 'Close', kind: 'steel' },
         { label: 'Export Excel', kind: 'steel', close: false, onClick: function () { exportExcel(); return false; } },
-        { id: 'img', label: 'Download image', kind: S.forTracker ? 'steel' : 'primary', close: false, onClick: function (h) { downloadImage(h.buttons.img); return false; } }
-      ].concat(S.forTracker ? [{ label: 'Send to my universe', kind: 'primary', close: false, onClick: function () { sendToTracker(); return false; } }] : [])
+        { id: 'img', label: 'Download image', kind: S.forTracker || universeMap() ? 'steel' : 'primary', close: false, onClick: function (h) { downloadImage(h.buttons.img); return false; } }
+      ].concat(S.forTracker || universeMap() ? [{ label: 'Send to my universe', kind: 'primary', close: false, onClick: function () { sendToTracker(); return false; } }] : [])
     });
     if (S.pool.length) {
       var note = document.createElement('p');
