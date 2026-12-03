@@ -573,14 +573,14 @@
   function renderBar() {
     $('prompts').innerHTML =
       '<button type="button" class="btn btn-steel btn-sm" data-act="undo"' + (S.history.length ? '' : ' disabled') + '>&#8630; Undo</button>' +
-      '<button type="button" class="btn btn-steel btn-sm" data-act="random" title="Pick a random superstar for you">Random pick</button>' +
-      '<button type="button" class="btn btn-steel btn-sm" data-act="auto"' + (S.pool.length ? '' : ' disabled') + ' title="Fill every show evenly with everyone left">Auto-draft rest</button>' +
+      '<button type="button" class="btn btn-steel btn-sm pri" data-act="random" title="Pick a random superstar for you">Random pick</button>' +
+      '<button type="button" class="btn btn-steel btn-sm pri" data-act="auto"' + (S.pool.length ? '' : ' disabled') + ' title="Fill every show evenly with everyone left">Auto-draft rest</button>' +
       '<span class="gap"></span>' +
       '<span class="stat">Drafted <b>' + totalPicks() + '</b> / ' + (totalPicks() + S.pool.length) + '</span>' +
       '<button type="button" class="btn btn-steel btn-sm" data-act="anim" title="Corner animation for each pick">Animation: ' + (UI.anim ? 'On' : 'Off') + '</button>' +
       '<button type="button" class="btn btn-steel btn-sm" data-act="reset">Reset</button>' +
       '<button type="button" class="btn btn-steel btn-sm" data-act="excel">Excel</button>' +
-      '<button type="button" class="btn btn-primary" data-act="finalize">Finalize draft</button>';
+      '<button type="button" class="btn btn-primary pri fin" data-act="finalize">Finalize draft</button>';
   }
 
   function renderHeader() {

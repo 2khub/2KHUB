@@ -110,9 +110,9 @@ label.lbl { display: block; font: 500 13px var(--font); color: var(--text-2); ma
 .prompts .stat b { color: #fff; font-weight: 700; }
 
 /* ---------- modal ---------- */
-.hc-modal { position: fixed; inset: 0; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 18px; }
+.hc-modal { position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 18px; }
 .hc-modal-back { position: absolute; inset: 0; background: rgba(5, 5, 10, .8); }
-.hc-modal-box { position: relative; width: min(100%, 560px); max-height: calc(100vh - 36px); display: flex; flex-direction: column; background: var(--surface); border: 2px solid var(--border-2); box-shadow: 6px 6px 0 #000; }
+.hc-modal-box { position: relative; width: min(100%, 560px); max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); display: flex; flex-direction: column; background: var(--surface); border: 2px solid var(--border-2); box-shadow: 6px 6px 0 #000; }
 .hc-modal-box.wide { width: min(100%, 940px); }
 .hc-modal-head { display: flex; align-items: center; gap: 12px; padding: 12px 18px; flex: 0 0 auto; border-bottom: 2px solid var(--border); background: var(--surface-2); }
 .hc-modal-head h3 { margin: 0; font: 400 25px var(--font-d); }
@@ -188,13 +188,18 @@ body.page-exit { opacity: 0; transition: opacity .15s ease-in; pointer-events: n
 ::-webkit-scrollbar-thumb { background: var(--border-2); }
 ::-webkit-scrollbar-thumb:hover { background: #7a7a98; }
 
-@media (max-width: 900px) { #hc-toasts { bottom: 104px; } }
+@media (max-width: 900px) { #hc-toasts { bottom: 104px; } body:has(.hc-modal) #hc-toasts { bottom: auto; top: 64px; } }
 @media (max-width: 760px) {
   .hc-header { padding: 0 12px; gap: 8px; height: 54px; }
   .hc-logo img { height: 30px; }
   .hc-footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
   .form-grid.two { grid-template-columns: 1fr; }
   .prompts { padding: 8px 12px; }
+  .hc-modal { padding: 10px; }
+  .hc-modal-box { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+  .hc-modal-foot { flex-wrap: wrap; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
+  .hc-modal-foot .btn { flex: 1 1 calc(50% - 5px); min-height: 44px; }
+  .hc-modal-foot .btn-primary { order: -1; flex-basis: 100%; }
 }
 @media (max-width: 640px) { .hc-nav { display: none; } }
 @media (max-width: 460px) { .hc-footer-grid { grid-template-columns: 1fr; } }

@@ -146,9 +146,13 @@
   .show-grid { display: flex; }
   .show-panel { display: none; flex: 1; }
   .show-panel.viewing { display: flex; }
-  .prompts { gap: 6px; padding: 20px 10px 8px; }
+  /* phone: the main buttons are big and on top, the small ones under them */
+  .prompts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
   .prompts .gap, .prompts .stat { display: none; }
-  .prompts .btn { padding: 10px 8px; font-size: 8px; }
+  .prompts .btn { padding: 8px 4px; font-size: 9px; min-height: 40px; white-space: normal; line-height: 1.2; }
+  .prompts .btn.pri { grid-column: span 2; order: 1; min-height: 50px; font-size: 11px; }
+  .prompts .btn.fin { grid-column: 1 / -1; order: 2; }
+  .prompts .btn:not(.pri) { order: 3; }
   /* phone: a small box near the top that fades in and out, so it never covers the list or the buttons */
   .pip { top: 64px; bottom: auto; right: 10px; left: 10px; width: auto; animation: pipFade .25s ease-out; }
   @keyframes pipFade { from { opacity: 0; } to { opacity: 1; } }
