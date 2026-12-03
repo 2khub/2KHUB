@@ -2,7 +2,7 @@
    You choose the shows, the superstars (any names, any side), the events and how many weeks it runs. The generator writes a contract:
    every week has a short story in plain words, a planned heat and one or two actions (promos, attacks, run-ins by allies, matches), and the last week
    is one decisive match with a stipulation. You approve a week or ask for another version of it; when every week is approved you sign it.
-   Signed storylines are kept here (in progress, ended). No server and no AI service.
+   Signed storylines are kept here (in progress, ended). No server and no AI service. Same engine as the Universe Tracker's storylines.
    The names you type are only names: nothing here is chosen from an official roster, and the suggestions are just help. */
 (function () {
   'use strict';

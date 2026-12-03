@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universe Tracker - 2UHub</title>
+  <meta name="description" content="Track your wrestling universe week by week: shows, rosters, titles, champions and cards.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a14">
+  <script>try { if (sessionStorage.getItem("2uhub_loadscreen") === "in") document.documentElement.classList.add("ls-boot"); } catch (e) {}</script>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="hardcore.css">
+  <link rel="stylesheet" href="tracker.css">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body class="hc enter tracker-page">
+
+  <aside class="tr-nav" aria-label="Site">
+    <a href="index.html" class="hc-logo" aria-label="2UHub home"><img src="images/px/logo.png" alt="2UHub"></a>
+    <nav class="tr-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="tools.html">Draft</a>
+      <a href="matchcard-generator.html">Match Cards</a>
+      <a href="story.html">Story</a>
+      <a href="rosters.html">Rosters</a>
+      <a href="multiplayer.html">Multiplayer</a>
+      <a href="tracker.html" class="on">Tracker</a>
+    </nav>
+    <a class="btn btn-support btn-sm tr-support" href="https://buymeacoffee.com/2khub" target="_blank" rel="noopener">Support 2UHub</a>
+  </aside>
+
+  <div class="tr-shell">
+    <div id="tr-bg" class="tr-bg" aria-hidden="true"></div>
+    <header class="hc-header tr-top" role="banner">
+      <div id="tr-bar" class="tr-bar"></div>
+    </header>
+    <main class="tr">
+      <h1 class="sr-only">Universe Tracker</h1>
+      <div id="tr-view" class="tr-view"></div>
+    </main>
+  </div>
+
+  <script src="hardcore.js"></script>
+  <script src="imgstore.js"></script>
+  <script src="cardart.js"></script>
+  <script src="tracker.js"></script>
+  <script src="consent.js" defer></script>
+</body>
+</html>

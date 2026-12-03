@@ -1,0 +1,22 @@
+/* Universe templates: the same cards and tools as the roster community (rosters.css). */
+.templates-page .rc-prev img { object-fit: cover; }
+.tp-counts { display: flex; flex-wrap: wrap; gap: 6px; }
+.tp-counts span { padding: 3px 8px; background: var(--surface-2); border: 2px solid var(--border); color: var(--text-2); font: 600 12px var(--font); }
+.tp-counts b { color: #fff; }
+.tp-back { color: var(--accent); }
+
+/* preview window */
+.tp-view { display: grid; gap: 14px; max-height: 64vh; overflow-y: auto; }
+.tp-view h4 { margin: 0 0 6px; font: 400 22px var(--font-d); text-transform: uppercase; }
+.tp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; }
+.tp-item { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 8px 4px 4px; background: var(--surface-2); border: 2px solid var(--border); border-left: 6px solid var(--c, var(--border-2)); }
+.tp-item img, .tp-item .tp-ph { width: 40px; height: 40px; flex: 0 0 auto; background: #181828; border: 2px solid var(--border-2); object-fit: contain; }
+.tp-item .tp-ph { display: grid; place-items: center; font: 400 18px var(--font-d); color: #fff; background: var(--c, #181828); }
+.tp-item .nm { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.tp-item .nm i { display: block; font: 500 12px var(--font); font-style: normal; color: var(--muted); }
+.tp-months { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; }
+.tp-month { padding: 6px 8px; background: var(--surface-2); border: 2px solid var(--border); }
+.tp-month b { display: block; margin-bottom: 4px; font: 700 11px var(--font); text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); }
+.tp-month i { display: block; font: 500 13px var(--font); font-style: normal; color: #fff; }
+.tp-month i::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--c); }
+.tp-month em { color: var(--muted); font-style: normal; }

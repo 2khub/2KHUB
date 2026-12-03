@@ -1,4 +1,4 @@
-/* 2UHub Match Card Maker. Requires hardcore.js + tagteams.js (+ html2canvas for downloads). */
+/* 2UHub Match Card Maker. Requires hardcore.js + tagteams.js (+ cardart.js for the image). */
 (function () {
   'use strict';
   var HC = window.HC, TT = window.TagTeams;
@@ -466,104 +466,51 @@
   // ------------------------------------------------------------------ export
   function showTitle() { return (S.showName || '').trim() || 'Match Card'; }
 
-  function exportHTML() {
-    var html = '<div class="mcx" style="--acc:' + esc(S.color) + '">' +
-      '<div class="mcx-head"><div class="mcx-show">' + esc(showTitle()) + '</div><div class="mcx-bar"></div></div>';
-
-    function slotX(s) {
-      return s ? '<div class="mcx-slot"><img src="' + esc(s.img) + '" crossorigin="anonymous" alt=""><span>' + esc(s.name) + '</span></div>'
-        : '<div class="mcx-slot empty"><i>?</i><span>TBA</span></div>';
-    }
-    function beltX(belt, name) { return belt ? '<img class="mcx-belt" src="' + esc(belt) + '" crossorigin="anonymous" alt=""><div class="mcx-belt-name">' + esc(name) + '</div>' : ''; }
-    S.events.forEach(function (ev, idx) {
-      var f = fmt(ev), sd = sidesOf(ev), belt = beltImg(ev.champ);
-      var main = S.events.length > 1 && idx === S.events.length - 1;
-      html += '<div class="mcx-match' + (main ? ' main' : '') + '">' +
-        '<div class="mcx-top">' + (main ? '<span class="mcx-main">Main event</span>' : '') + '<span class="mcx-type">' + esc(f.label) + '</span>' +
-        '<span class="mcx-stip">' + esc(STIP_LABEL[ev.stip] || 'Normal Match') + '</span></div>';
-      if (sd) {
-        var sideX = function (k) {
-          var tm = ev.sideTeams[k], out = '<div class="mcx-side">' + (tm ? '<div class="mcx-team">' + esc(tm.name) + '</div>' : '') + '<div class="mcx-row">';
-          for (var i = sd[k].start; i < sd[k].end; i++) out += slotX(ev.slots[i]);
-          return out + '</div></div>';
-        };
-        html += '<div class="mcx-body">' + sideX(0) + '<div class="mcx-vs">' + beltX(belt, titleOf(ev)) + '<b>VS</b></div>' + sideX(1) + '</div>';
-      } else {
-        html += '<div class="mcx-body free">' + beltX(belt, titleOf(ev)) + '<div class="mcx-row">' + ev.slots.map(slotX).join('') + '</div></div>';
-      }
-      html += '</div>';
+  // ---- the TV graphic (cardart.js): the same card as the Universe Tracker makes, from this card
+  function tvData() {
+    var names = [], segs = S.events.map(function (ev, idx) {
+      var f = fmt(ev), sd = sidesOf(ev), belt = beltImg(ev.champ), tn = titleOf(ev);
+      function side(list) { return { names: list.map(function (s) { return s ? s.name : 'TBA'; }), imgs: list.map(function (s) { return s ? s.img : ''; }) }; }
+      var sides = sd ? [side(ev.slots.slice(sd[0].start, sd[0].end)), side(ev.slots.slice(sd[1].start, sd[1].end))] : ev.slots.map(function (s) { return side([s]); });
+      if (tn) names.push(tn);
+      return { kind: 'm', n: idx + 1, label: f.label, sides: sides, winner: null, title: tn ? { name: tn, cover: belt } : null, stip: ev.stip && ev.stip !== 'normal' ? (STIP_LABEL[ev.stip] || '') : '' };
     });
-    return html + '<div class="mcx-wm"><span>Made on</span><img src="images/px/logo.png" crossorigin="anonymous" alt="2UHub"><span>.com</span></div></div>';
+    var uniq = names.filter(function (x, i) { return names.indexOf(x) === i; });
+    return { show: { name: showTitle(), color: S.color, cover: '' }, ppv: false, kind: 'TONIGHT', kindLabel: 'MATCH CARD', dateLine: 'FIGHT CARD', segs: segs, champs: [],
+      footer: { label: uniq.length ? 'ON THE LINE' : 'TONIGHT', text: uniq.length ? uniq.join('     \u25A0     ') : segs.length + (segs.length === 1 ? ' MATCH' : ' MATCHES') + ' ON THE CARD' } };
   }
-
-  function waitImages(root) {
-    return Promise.all(Array.prototype.slice.call(root.querySelectorAll('img')).map(function (im) {
-      return im.complete ? Promise.resolve() : new Promise(function (res) { im.onload = im.onerror = res; });
-    }));
-  }
-
-  // Shrink the picture, then enlarge it with hard edges: text and shapes become chunky pixels like the sprites.
-  function pixelate(src, block, out) {
-    var w = Math.ceil(src.width / block), h = Math.ceil(src.height / block);
-    var small = document.createElement('canvas'); small.width = w; small.height = h;
-    var sx = small.getContext('2d'); sx.imageSmoothingEnabled = true; sx.drawImage(src, 0, 0, w, h);
-    var big = document.createElement('canvas'); big.width = w * out; big.height = h * out;
-    var bx = big.getContext('2d'); bx.imageSmoothingEnabled = false; bx.drawImage(small, 0, 0, big.width, big.height);
-    return big;
-  }
-
-  // -> Promise<canvas> with the finished, pixelated match card
-  function renderCard() {
-    var board = $('mc-export-board');
-    board.innerHTML = exportHTML();
-    var fonts = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    return fonts.then(function () { return waitImages(board); }).then(function () { return HC.crispImages(board, 1); }).then(function () {
-      return html2canvas(board.firstChild, { backgroundColor: '#0e0e16', scale: 1, useCORS: true, allowTaint: true });
-    }).then(function (canvas) {
-      board.innerHTML = '';
-      return pixelate(canvas, 2, 4);
-    }, function (err) { board.innerHTML = ''; throw err; });
-  }
-
   function openPreview() {
     var filled = S.events.some(function (ev) { return ev.slots.some(Boolean); });
     if (!filled) { HC.toast('Add at least one superstar to the card first.', 'warning'); return; }
-    if (typeof html2canvas === 'undefined') { HC.toast('Image library is still loading — try again in a moment.', 'warning'); return; }
-    var body = document.createElement('div');
-    body.className = 'mcx-wrap';
-    body.innerHTML = '<p class="muted">Making your card…</p>';
-    var url = null;
-    var m = HC.openModal({
-      title: 'Match card', body: body, wide: true, focus: false,
-      actions: [
-        { label: 'Close', kind: 'steel' },
-        { id: 'save', label: 'Save image', kind: 'primary', close: false, onClick: function () {
-          if (!url) return false;
-          var a = document.createElement('a');
-          a.download = (showTitle().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'show') + '-matchcard.png';
-          a.href = url;
-          a.click();
-          HC.toast('Match card downloaded.', 'success');
-          return false;
-        } }
-      ]
+    if (!window.CardArt) { HC.toast('The card maker is still loading. Try again in a moment.', 'warning'); return; }
+    var fmtId = 'tv', canvas = null, body = document.createElement('div'), data = tvData();
+    body.className = 'tv-wrap';
+    body.innerHTML = '<div class="seg" id="tv-fmt" style="margin-bottom:12px"><button type="button" data-v="tv" class="on">TV, 16:9</button><button type="button" data-v="tall">Phone, 9:16</button></div><div class="tv-view"></div>';
+    var view = body.querySelector('.tv-view');
+    function make() {
+      canvas = null; view.innerHTML = '<p class="muted">Making your card…</p>';
+      CardArt.render(data, fmtId).then(function (c) { canvas = c; c.className = 'tv-canvas ' + fmtId; view.innerHTML = ''; view.appendChild(c); }, function () { view.innerHTML = '<p class="muted">The image could not be made.</p>'; });
+    }
+    body.addEventListener('click', function (e) {
+      var b = e.target.closest('#tv-fmt button'); if (!b) return;
+      fmtId = b.dataset.v; body.querySelectorAll('#tv-fmt button').forEach(function (x) { x.classList.toggle('on', x === b); }); make();
     });
-    m.buttons.save.disabled = true;
-    renderCard().then(function (canvas) {
-      url = canvas.toDataURL('image/png');
-      body.innerHTML = '';
-      var img = new Image();
-      img.className = 'mcx-result';
-      img.alt = 'Match card';
-      img.src = url;
-      body.appendChild(img);
-      m.buttons.save.disabled = false;
-    }).catch(function (err) {
-      console.error(err);
-      HC.toast('Could not make the image. If you opened this file locally, use the hosted site.', 'error');
-      m.close();
-    });
+    make();
+    HC.openModal({ title: 'TV card', body: body, wide: true, focus: false, actions: [
+      { label: 'Close', kind: 'steel' },
+      { label: 'Save image', kind: 'primary', close: false, onClick: function () {
+        if (!canvas) return false;
+        canvas.toBlob(function (blob) {
+          if (!blob) return;
+          var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+          a.download = (showTitle().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'show') + '-tv-' + fmtId + '.png'; a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500); HC.toast('TV card saved.', 'success');
+        }, 'image/png');
+        return false;
+      } }
+    ] });
   }
+
 
   // ------------------------------------------------------------------ events
   function openSheet() { document.body.classList.add('sheet-open'); setTimeout(scrollToTarget, 60); }

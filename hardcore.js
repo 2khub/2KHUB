@@ -317,8 +317,8 @@
   }
 
   // a cover (show, PPV, title): the whole picture, smoothly scaled down to at most max pixels on the long side
-  function photoToCover(file, max) {
-    max = max || 900;
+  function photoToCover(file, max, quality) {
+    max = max || 900; quality = quality || 0.92;
     return new Promise(function (resolve, reject) {
       if (!file || !/^image\//.test(file.type)) { reject(new Error('That file is not a picture.')); return; }
       var fr = new FileReader();
@@ -330,7 +330,7 @@
           var k = Math.min(1, max / Math.max(im.width, im.height)), w = Math.max(1, Math.round(im.width * k)), h = Math.max(1, Math.round(im.height * k));
           var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
           var cx = cv.getContext('2d'); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(im, 0, 0, w, h);
-          var url = cv.toDataURL('image/webp', 0.92);
+          var url = cv.toDataURL('image/webp', quality);
           resolve(/^data:image\/webp/.test(url) ? url : cv.toDataURL('image/png'));
         };
         im.src = fr.result;
