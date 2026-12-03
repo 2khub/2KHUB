@@ -1077,3 +1077,10 @@ img.cv.big { width: auto; min-width: 64px; max-width: 150px; height: 64px; }
   .vz-svg { overflow: hidden; }
 }
 @media (max-width: 420px) { .of-tabs { margin-left: -10px; margin-right: -10px; width: calc(100% + 20px); padding-left: 10px; padding-right: 10px; } }
+
+/* the whole card opens the editor; on a phone the Edit button is gone so the team details have room */
+.tm[data-act] { cursor: pointer; }
+.tm[data-act]:hover { border-color: var(--accent); }
+@media (max-width: 760px) {
+  .tm-tools:has(> [data-act$="-edit"]) { display: none; }
+}

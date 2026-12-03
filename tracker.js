@@ -3131,7 +3131,7 @@
   }
   function teamCardHTML(t) {
     var ts = teamTitles(t), al = teamAlign(t), sh = showById(t.showId);
-    return '<article class="tm"><span class="tm-pic">' + teamPic(t, ts) + '</span>' +
+    return '<article class="tm" data-act="tm-edit" data-id="' + t.id + '"><span class="tm-pic">' + teamPic(t, ts) + '</span>' +
       '<div class="tm-info"><b>' + esc(t.name) + '</b><div class="tm-meta">' + (al === 'mixed' ? '<span class="al al-tweener">Mixed</span>' : '<span class="al al-' + al + '">' + ALIGN[al] + '</span>') +
       (sh ? '<i class="sh" style="--c:' + esc(sh.color) + '">' + esc(sh.name) + '</i>' : '<span class="muted">Not on a show</span>') + '</div><span class="tm-mem muted">' + esc(holdersText(t.members)) + '</span></div>' +
       '<div class="tm-tools"><button type="button" class="btn btn-steel btn-sm" data-act="tm-edit" data-id="' + t.id + '">Edit</button></div></article>';
