@@ -77,9 +77,11 @@
     return !left;
   }
   // forgets the pictures that the object no longer uses
-  function sweep(o) {
+  // `others`: the saved text of other universes that use the same store, whose pictures stay
+  function sweep(o, others) {
     if (!ok || !complete(o)) return Promise.resolve();
     var keep = {};
+    (others || []).forEach(function (raw) { String(raw || '').replace(/idb:(i[0-9a-z]+)/g, function (m, id) { keep[id] = 1; return m; }); });
     (function walk(x) { if (x && typeof x === 'object') for (var k in x) { var v = x[k]; if (isBig(v)) keep[idOf(v)] = 1; else if (v && typeof v === 'object') walk(v); } })(o);
     return db().then(function (d) {
       if (!d) return;

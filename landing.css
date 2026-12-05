@@ -68,3 +68,16 @@
   .tile-hero p { display: block; }
   .tile-n { font-size: 26px; }
 }
+
+/* six tiles: two big ones on top, then pairs */
+.tile-half { grid-column: span 3; }
+.tile:nth-child(2) { --c: var(--red); }
+.tile:nth-child(3) { --c: #b04cff; }
+.tile:nth-child(4) { --c: var(--blue); }
+.tile:nth-child(5) { --c: #fff; }
+.tile:nth-child(6) { --c: #4cd964; }
+.tile-soon { cursor: default; opacity: .62; }
+.tile-soon:hover, .tile-soon:focus-visible { transform: none; box-shadow: 4px 4px 0 #000; border-color: var(--border); border-top-color: var(--c); }
+.tile-soon:hover .tile-ico { animation: none; }
+.tile-soon .tile-badge { background: var(--yellow); }
+.tile-soon .tile-go::after { content: ""; }

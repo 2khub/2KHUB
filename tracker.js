@@ -1,11 +1,14 @@
-/* 2UHub Universe Tracker. One universe, kept in this browser (localStorage "2uhub_universe").
+/* 2UHub Pro Wrestling Tracker (and its MMA / Boxing mode). One universe, kept in this browser (localStorage "2uhub_universe", and "2uhub_universe_mma" for MMA / Boxing).
    Weekly shows on set days, PPVs placed on the calendar, a drafted roster (face/heel/tweener and level), titles with reign history,
    and a card for every show. You move through the calendar show by show. Requires hardcore.js. */
 (function () {
   'use strict';
   var HC = window.HC, esc = HC.esc;
   var $ = function (id) { return document.getElementById(id); };
-  var KEY = '2uhub_universe';
+  // each mode keeps its own universe: the Pro Wrestling Tracker is tracker.html, the MMA / Boxing Tracker is tracker.html?mode=mma
+  var MODE_ID = /[?&]mode=mma/.test(location.search) ? 'mma_boxing' : 'pro_wrestling';
+  var KEY = MODE_ID === 'mma_boxing' ? '2uhub_universe_mma' : '2uhub_universe';
+  var OTHER_KEY = MODE_ID === 'mma_boxing' ? '2uhub_universe' : '2uhub_universe_mma';
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var MONL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var POS = [['main', 'Main event'], ['mid', 'Mid card'], ['tag', 'Tag teams'], ['women', 'Women'], ['wtag', "Women's tag"], ['case', 'Briefcase']];
@@ -20,6 +23,30 @@
   var DAY = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   var DAYL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   var DAY_ORDER = [0, 3, 1, 4, 2, 5, 6];
+
+  // ------------------------------------------------------------------ the modes
+  // A universe has a mode, given by the page it is run on (old saves have no mode: they are Pro Wrestling).
+  // Every word and rule that is different in a mode is read from here, so the rest of the code asks the mode instead of assuming wrestling.
+  var MODES = {
+    pro_wrestling: {
+      id: 'pro_wrestling', name: 'Pro Wrestling Tracker', pick: 'Pro Wrestling', ready: true,
+      text: 'Weekly shows, PPVs, brands, titles, rivalries and storylines.',
+      t: { fighter: 'Superstar', fighters: 'Superstars', division: 'Brand', divisions: 'Brands', event: 'Show', events: 'Shows', title: 'Championship', feud: 'Rivalry', feuds: 'Rivalries' },
+      on: { teams: true, draft: true, cases: true, stips: true, multi: true, record: false, rankings: false }
+    },
+    mma_boxing: {
+      id: 'mma_boxing', name: 'MMA / Boxing Tracker', pick: 'MMA / Boxing', ready: false,
+      text: 'Fighters in weight classes, fight nights and numbered PPVs, with records and rankings.',
+      t: { fighter: 'Fighter', fighters: 'Fighters', division: 'Weight class', divisions: 'Weight classes', event: 'Event', events: 'Events', title: 'Title', feud: 'Callout', feuds: 'Callouts' },
+      on: { teams: false, draft: false, cases: false, stips: false, multi: false, record: true, rankings: true }
+    }
+  };
+  function mode() { return MODES[U && U.mode] || MODES.pro_wrestling; }
+  function term(k) { return mode().t[k]; }
+  function feat(k) { return !!mode().on[k]; }
+  // MMA / Boxing is built step by step: until it is ready, only a tester (localStorage 2uhub_dev_mma = 1) can open it; everybody else goes back to the home page
+  var MMA_HIDDEN = MODE_ID === 'mma_boxing' && !MODES.mma_boxing.ready && (function () { try { return localStorage.getItem('2uhub_dev_mma') !== '1'; } catch (e) { return true; } })();
+  if (MMA_HIDDEN) { location.replace('index.html'); return; }
 
   // ------------------------------------------------------------------ promos of the universe mode
   var PROMOS = [
@@ -136,12 +163,13 @@
     });
   }
   function blank() {
-    return { v: 1, name: 'My Universe', setup: false, chosen: false, ratings: true, retired: [], moves: [], simlog: [], tourneys: [], step: 0, steps5: true, promoInit: true, shows: [], wrestlers: [], titles: [], reigns: [], ppvs: defaultPpvs(), shots: [], draftLog: [], stories: [], genYear: 0, startMonth: 0, drafts: {}, rivalries: [], rivSkip: [], teams: [], cards: {}, promoTypes: PROMOS.map(function (p) { return p.name; }), cur: { n: 0, i: 0 } };
+    return { v: 1, mode: MODE_ID, name: 'My Universe', setup: false, chosen: false, ratings: true, retired: [], moves: [], simlog: [], tourneys: [], step: 0, steps5: true, promoInit: true, shows: [], wrestlers: [], titles: [], reigns: [], ppvs: defaultPpvs(), shots: [], draftLog: [], stories: [], genYear: 0, startMonth: 0, drafts: {}, rivalries: [], rivSkip: [], teams: [], cards: {}, promoTypes: PROMOS.map(function (p) { return p.name; }), cur: { n: 0, i: 0 } };
   }
   function uid() { return Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
   function load() {
     var d = HC.jget(KEY, null);
     if (!d || d.v !== 1) return blank();
+    d.mode = MODE_ID;   // saves from before the modes are Pro Wrestling; every other save belongs to the page that holds it
     var oldSteps = d.steps5 === undefined, oldPromos = d.promoInit === undefined, b = blank();
     Object.keys(b).forEach(function (k) { if (d[k] === undefined || d[k] === null) d[k] = b[k]; });
     // setups saved before the roster step existed
@@ -2542,6 +2570,7 @@
       return { id: uid() + 't' + i, name: String(x.name || 'Title').slice(0, 40), cover: timg(x.cover), pos: pos, tag: pos === 'tag' || pos === 'wtag', sex: x.sex === 'woman' ? 'woman' : 'man', showId: sh ? sh.id : '' };
     });
     U.reigns = []; U.genYear = 0; U.name = String(t.name || U.name).slice(0, 30); U.chosen = true; U.step = 0;
+    U.mode = MODE_ID;   // templates are for Pro Wrestling until the MMA templates exist
     return true;
   }
   function choiceHTML() {
@@ -2644,6 +2673,7 @@
     var v = $('tr-view'), vk = viewKey();
     if (lastView !== null && vk !== lastView) { v.classList.remove('tr-in'); void v.offsetWidth; v.classList.add('tr-in'); v.onanimationend = function () { v.classList.remove('tr-in'); }; }
     lastView = vk;
+    document.title = mode().name + ' - 2UHub';
     if (needsChoice()) { v.innerHTML = choiceHTML(); return; }
     if (!U.setup) { lastSub = null; v.innerHTML = wizardHTML(); return; }
     v.innerHTML = S.tab === 'roster' ? rosterHTML(true) : S.tab === 'feuds' ? feudsHTML() : S.tab === 'titles' ? titlesHTML() : S.tab === 'calendar' ? calendarHTML() : S.tab === 'office' ? officeHTML() : S.tab === 'settings' ? settingsHTML() : showHTML();
@@ -3498,6 +3528,7 @@
   function settingsHTML() {
     return '<div class="tr-set"><div class="tr-col"><section class="panel"><div class="ph"><span class="grow">Universe</span></div><div class="pad"><label class="lbl" for="u-name">Name</label>' +
       '<input id="u-name" class="field" maxlength="30" value="' + esc(U.name) + '">' +
+      '<p class="muted" style="margin:10px 0 0">Mode: <b>' + esc(mode().pick) + '</b>. Each mode keeps its own universe in this browser.</p>' +
       '<label class="chk"><input type="checkbox" id="u-ratings"' + (ratingsOn() ? ' checked' : '') + '> Rate the matches and promos</label></div></section>' +
       '<section class="panel"><div class="ph"><span class="grow">Promo types</span></div><div class="pad">' +
       (U.promoTypes.length ? '<div class="chips">' + U.promoTypes.map(function (p, i) { return '<span class="chip">' + esc(p) + '<button type="button" data-act="promo-del" data-i="' + i + '" aria-label="Remove">&times;</button></span>'; }).join('') + '</div>' : '') +
@@ -4767,7 +4798,7 @@
   if (drafted) { HC.sdel('2uhub_tr_draft_result'); if (!U.setup) { U.step = Math.max(U.step, 1); save(); } importDraft(drafted); }
   }
   function begin() {
-    var go = function () { if (window.ImgStore) { try { ImgStore.sweep(U); } catch (e) { /* ignore */ } } start(); optimizeImages(); };
+    var go = function () { if (window.ImgStore) { try { ImgStore.sweep(U, [localStorage.getItem(OTHER_KEY)]); } catch (e) { /* ignore */ } } start(); optimizeImages(); };
     if (!window.ImgStore) { go(); return; }
     var done = false, once = function () { if (!done) { done = true; go(); } };
     setTimeout(once, 2500);   // never wait for ever for a slow store

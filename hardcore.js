@@ -363,8 +363,9 @@
   function isTrackerHref(h) { return /(^|\/)tracker(\.html)?([?#]|$)/i.test(h || ''); }
   function onTrackerPage() { return /(^|\/)tracker(\.html)?$/i.test(location.pathname); }
   // what the card says, read from the saved universe
+  var lsHref = null;   // the link being followed: ?mode=mma opens the MMA / Boxing universe
   function universeCard() {
-    var U = jget('2uhub_universe', null), out = { name: 'New universe', color: '#dd2230', show: '', day: '', when: 'Set up your shows, roster and titles', stats: [] };
+    var U = jget(/[?&]mode=mma/.test(lsHref || location.search) ? '2uhub_universe_mma' : '2uhub_universe', null), out = { name: 'New universe', color: '#dd2230', show: '', day: '', when: 'Set up your shows, roster and titles', stats: [] };
     if (!U || !U.shows) return out;
     out.name = U.name || 'My Universe';
     if (!U.setup) { out.when = 'Set up your universe'; return out; }
@@ -434,6 +435,7 @@
     e.preventDefault();
     if (document.querySelector('.ls')) return;
     if (inn) { try { sessionStorage.setItem(LS_KEY, 'in'); } catch (x) {} }
+    lsHref = inn ? href : null;
     loadScreen(inn ? 'in' : 'out', function () { window.location.assign(a.href); });
   });
   window.addEventListener('pageshow', function (e) { if (e.persisted) document.querySelectorAll('.ls').forEach(function (n) { n.remove(); }); });
