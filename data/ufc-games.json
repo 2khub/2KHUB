@@ -1,0 +1,6279 @@
+{
+"games": {
+"u2009": "UFC 2009 Undisputed (2009)",
+"u2010": "UFC Undisputed 2010 (2010)",
+"u3": "UFC Undisputed 3 (2012)",
+"e1": "EA Sports UFC (2014)",
+"e2": "EA Sports UFC 2 (2016)",
+"e3": "EA Sports UFC 3 (2018)",
+"e4": "EA Sports UFC 4 (2020)",
+"e5": "EA Sports UFC 5 (2023)",
+"e6": "EA Sports UFC 6 (2026)"
+},
+"fighters": [
+{
+"name": "Aaron Pico",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Abel Trujillo",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Aiemann Zahabi",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Ailin Perez",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Aisling Daly",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Akihiro Gono",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Al Iaquinta",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Alan Belcher",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2010",
+"u3"
+]
+},
+{
+"name": "Alan Jouban",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Albert Tumenov",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Aleksandar Rakic",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Aleksei Oleinik",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Alex Caceres",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Alex Chambers",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Alex Oliveira",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Alex Pereira",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Alex Perez",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e4",
+"e5"
+]
+},
+{
+"name": "Alexa Grasso",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Alexander Gustafsson",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Alexander Hernandez",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Alexander Volkanovski",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Alexander Volkov",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Alexandr Romanov",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Alexandra Albu",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Alexandre Pantoja",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Alexis Davis",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Ali Bagautinov",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Alistair Overeem",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Aljamain Sterling",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Alonzo Menifield",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Amanda Lemos",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Amanda Nunes",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Amanda Ribas",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Amir Albazi",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Amir Sadollah",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Anderson Silva",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Andre Bishop",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e3",
+"e4"
+]
+},
+{
+"name": "Andrei Arlovski",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Angela Hill",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Anthony Hernandez",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Anthony Johnson",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Anthony Joshua",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e4"
+]
+},
+{
+"name": "Anthony Pettis",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Anthony Smith",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Antoni Hardonk",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Antonio Banuelos",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Antonio Rodrigo Nogueira",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Antonio Rogerio Nogueira",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Antonio Silva",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e1",
+"e2"
+]
+},
+{
+"name": "Arman Tsarukyan",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Arnold Allen",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Ashlee Evans-Smith",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Askar Askarov",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e4"
+]
+},
+{
+"name": "Aspen Ladd",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e4"
+]
+},
+{
+"name": "Asu Almabayev",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Augusto Montano",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Azamat Murzakanov",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "BJ Penn",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Bas Rutten",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e2",
+"e5",
+"e6"
+]
+},
+{
+"name": "Bec Rawlings",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Belal Muhammad",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Ben Askren",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e4",
+"e5"
+]
+},
+{
+"name": "Ben Nguyen",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e3"
+]
+},
+{
+"name": "Ben Rothwell",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u3",
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Ben Saunders",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"e2",
+"e3"
+]
+},
+{
+"name": "Beneil Dariush",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Benoit Saint Denis",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Benson Henderson",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e6"
+]
+},
+{
+"name": "Bethe Correia",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Bo Nickal",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Bob Sapp",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u3",
+"e6"
+]
+},
+{
+"name": "Bobby Green",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Bogdan Guskov",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Brad Pickett",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3",
+"e1",
+"e2"
+]
+},
+{
+"name": "Brad Tavares",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Brandon Moreno",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Brandon Royval",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Brandon Thatch",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Brandon Vera",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3"
+]
+},
+{
+"name": "Brendan Allen",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Brendan Schaub",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010",
+"u3"
+]
+},
+{
+"name": "Brian Bowles",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3",
+"e1"
+]
+},
+{
+"name": "Brian Ortega",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Brian Stann",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Brock Lesnar",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e4"
+]
+},
+{
+"name": "Bruce Lee",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Bryan Battle",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Bryan Caraway",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Bryce Mitchell",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Butterbean",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "CB Dollaway",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "CM Punk",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Cain Velasquez",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Caio Borralho",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Calvin Kattar",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e4",
+"e5"
+]
+},
+{
+"name": "Caol Uno",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Carla Esparza",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Carlos Condit",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Carlos Newton",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Carlos Prates",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Carlos Ulberg",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Casey O'Neill",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Cat Zingano",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Cezar Ferreira",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Chad Laprise",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Chad Mendes",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Chael Sonnen",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Chan Sung Jung",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Charles Johnson",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Charles Jourdain",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Charles Oliveira",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Charles Rosa",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Charlie Valencia",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Chase Hooper",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Cheick Kongo",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3"
+]
+},
+{
+"name": "Chico Camus",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Chris Beal",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Chris Cariaso",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"u3",
+"e2"
+]
+},
+{
+"name": "Chris Curtis",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Chris Holdsworth",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Chris Leben",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e6"
+]
+},
+{
+"name": "Chris Lytle",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010",
+"u3"
+]
+},
+{
+"name": "Chris Weidman",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Chuck Liddell",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Ciryl Gane",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Claudia Gadelha",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Clay Collard",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Clay Guida",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Cody Garbrandt",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Colby Covington",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Cole Miller",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Conor McGregor",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Constantinos Philippou",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e1",
+"e2"
+]
+},
+{
+"name": "Corey Anderson",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Cory Sandhagen",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Court McGee",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Cris Cyborg",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Cub Swanson",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Cung Le",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e1"
+]
+},
+{
+"name": "Curtis Blaydes",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Cynthia Calvillo",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Cyrille Diabate",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Damacio Page",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Dan Hardy",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2010",
+"u3"
+]
+},
+{
+"name": "Dan Henderson",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Dan Hooker",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Dan Ige",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e4",
+"e5"
+]
+},
+{
+"name": "Dan Miller",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Dan Severn",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010",
+"u3",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Daniel Cormier",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Daniel Kelly",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e3"
+]
+},
+{
+"name": "Daniel Zellhuber",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Darren Elkins",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Darren Till",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Darren Uyenoyama",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e1"
+]
+},
+{
+"name": "David Branch",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e3"
+]
+},
+{
+"name": "David Onama",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Deiveson Figueiredo",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Demetrious Johnson",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Demian Maia",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Denis Kang",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Dennis Bermudez",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Dennis Kang",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Dennis Siver",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u2010",
+"u3",
+"e1",
+"e2"
+]
+},
+{
+"name": "Derek Brunson",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Derrick Lewis",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Diego Brandao",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Diego Lopes",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Diego Nunes",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Diego Sanchez",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Dominick Cruz",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Dominick Reyes",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Don Frye",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Donald Cerrone",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Dong Hyun Kim",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2010",
+"u3",
+"e2",
+"e3"
+]
+},
+{
+"name": "Dooho Choi",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Drew Dober",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Drew McFedries",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Dricus du Plessis",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Dustin Hazelett",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Dustin Ortiz",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Dustin Poirier",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Eddie Alvarez",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Eddie Sanchez",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Eddie Wineland",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Edmen Shahbazyan",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e4",
+"e5"
+]
+},
+{
+"name": "Edson Barboza",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Efrain Escudero",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Elias Theodorou",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Elizabeth Phillips",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Erick Silva",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Erik Koch",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Erik Perez",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e1",
+"e2"
+]
+},
+{
+"name": "Erin Blanchfield",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Esteban Ribovics",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Evan Dunham",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u3",
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Evan Tanner",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009"
+]
+},
+{
+"name": "Fabio Maldonado",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Fabricio Werdum",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"e1",
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Fatima Kline",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Fedor Emelianenko",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Felice Herrig",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Forrest Griffin",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Francis Carmont",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e1"
+]
+},
+{
+"name": "Francis Ngannou",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e3",
+"e4"
+]
+},
+{
+"name": "Francisco Rivera",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Frank Mir",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e6"
+]
+},
+{
+"name": "Frank Trigg",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Frankie Edgar",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Frankie Saenz",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Fredson Paixao",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Gabriel Bonfim",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Gabriel Gonzaga",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e2"
+]
+},
+{
+"name": "Gary Goodridge",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Gegard Mousasi",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e1",
+"e2"
+]
+},
+{
+"name": "Geoff Neal",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "George Roop",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "George Sotiropoulos",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Georges St-Pierre",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Germaine de Randamie",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Gian Villante",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Giga Chikadze",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Gilbert Burns",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Gilbert Melendez",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Gilbert Yvel",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Gillian Robertson",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Glover Teixeira",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Gokhan Saki",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Grant Dawson",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Gray Maynard",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Gregory Rodrigues",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Gunnar Nelson",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Hacran Dias",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Heath Herring",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3"
+]
+},
+{
+"name": "Heather Jo Clark",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Hector Lombard",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Henry Cejudo",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Hermes Franca",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Holly Holm",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Houston Alexander",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009"
+]
+},
+{
+"name": "Hyun Gyu Lim",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Ian Machado Garry",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Ian McCall",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e1",
+"e2"
+]
+},
+{
+"name": "Iasmin Lucindo",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Ignacio Bahamondes",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Ildemar Alcantara",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Ilia Topuria",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Ilir Latifi",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Irene Aldana",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Isaac Frost",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e3",
+"e4"
+]
+},
+{
+"name": "Islam Makhachev",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Israel Adesanya",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Iuri Alcantara",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Jack Della Maddalena",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Jack Hermansson",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Jack Shore",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Jailton Almeida",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Jairzinho Rozenstruik",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e4",
+"e5"
+]
+},
+{
+"name": "Jake Ellenberger",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Jake Matthews",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Jake Shields",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Jalin Turner",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Jamahal Hill",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "James Irvin",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009"
+]
+},
+{
+"name": "James McSweeney",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "James Vick",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "James Wilks",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Jan Blachowicz",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Jared Cannonier",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Jared Rosholt",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Jasmine Jasudavicius",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Jason Brilz",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2010",
+"u3"
+]
+},
+{
+"name": "Jason MacDonald",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009"
+]
+},
+{
+"name": "Jason Miller",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Javier Vazquez",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Jean Silva",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Jennifer Maia",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e4",
+"e5"
+]
+},
+{
+"name": "Jens Pulver",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2010",
+"u3"
+]
+},
+{
+"name": "Jeremy Stephens",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Jessica Aguilar",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Jessica Andrade",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Jessica Eye",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Jessica Penne",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Jim Miller",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Jimi Manuwa",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Jimmie Rivera",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Jiri Prochazka",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Joanna Jedrzejczyk",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Joanne Calderwood",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Joanne Wood",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Joaquin Buckley",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Joe Duffy",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Joe Lauzon",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009",
+"u2010",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Joe Pyfer",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Joe Soto",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Joe Stevenson",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009",
+"u2010",
+"u3"
+]
+},
+{
+"name": "John Dodson",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "John Lineker",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "John Moraga",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Johnny Eduardo",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Johnny Walker",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Johny Hendricks",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Jon Fitch",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010",
+"u3"
+]
+},
+{
+"name": "Jon Jones",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Jonathan Martinez",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Jordan Mein",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Jorge Masvidal",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Jorge Rivera",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Jose Aldo",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Joselyne Edwards",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Joseph Benavidez",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Josh Barnett",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e2",
+"e6"
+]
+},
+{
+"name": "Josh Burkman",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009"
+]
+},
+{
+"name": "Josh Emmett",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Josh Grispi",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Josh Hokit",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Josh Koscheck",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1"
+]
+},
+{
+"name": "Josh Samman",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Josh Thomson",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e1"
+]
+},
+{
+"name": "Joshua Van",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Josiane Nunes",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Juliana Lima",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Julianna Pena",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Junior dos Santos",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Jussier Formiga",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Justin Gaethje",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Justin McCully",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Justin Scoggins",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Kai Asakura",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Kai Kara-France",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Kailin Curran",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Kamaru Usman",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Karine Silva",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Karo Parisyan",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Karol Rosa",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Karolina Kowalkiewicz",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Katlyn Cerminara",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Katlyn Chookagian",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e4"
+]
+},
+{
+"name": "Kayla Harrison",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Kazuhiro Nakamura",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u3"
+]
+},
+{
+"name": "Kazushi Sakuraba",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2",
+"e6"
+]
+},
+{
+"name": "Keith Jardine",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Kelvin Gastelum",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Ken Shamrock",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Kendall Grove",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009",
+"u2010",
+"u3"
+]
+},
+{
+"name": "Kenny Florian",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u2009",
+"u2010",
+"u3"
+]
+},
+{
+"name": "Kenny Robertson",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Ketlen Vieira",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Kevin Holland",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Kevin Lee",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Kevin Randleman",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u3",
+"e6"
+]
+},
+{
+"name": "Kevin Vallejos",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Khabib Nurmagomedov",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Khalil Rountree",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Khamzat Chimaev",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Kimbo Slice",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "King Green",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Krzysztof Jotko",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Krzysztof Soszynski",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Kurt Pellegrino",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Kyle Bradley",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009"
+]
+},
+{
+"name": "Kyler Phillips",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Kyoji Horiguchi",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2",
+"e6"
+]
+},
+{
+"name": "Lauren Murphy",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Leon Edwards",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Leonard Garcia",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Leonardo Santos",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Lerone Murphy",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Leslie Smith",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Li Jingliang",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e4",
+"e5"
+]
+},
+{
+"name": "Liz Carmouche",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Lone'er Kavanagh",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Loopy Godinez",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Lorenz Larkin",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Louis Gaudinot",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e1"
+]
+},
+{
+"name": "Louis Smolka",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Luana Pinheiro",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Luiz Cane",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Luke Rockhold",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Lyoto Machida",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Mac Danzig",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009"
+]
+},
+{
+"name": "Mackenzie Dern",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Macy Chiasson",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Magomed Ankalaev",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Makwan Amirkhani",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Manel Kape",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Manon Fiorot",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Manuel Torres",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Manvel Gamburyan",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3",
+"e2"
+]
+},
+{
+"name": "Marc Diakiese",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Marcin Tybura",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Marcus Aurelio",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Marcus Davis",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Marcus Jones",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Marina Rodriguez",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Mario Bautista",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Marion Reneau",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Mark Bocek",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009"
+]
+},
+{
+"name": "Mark Coleman",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Mark Hominick",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Mark Hunt",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Mark Kerr",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Mark Munoz",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3",
+"e1",
+"e2"
+]
+},
+{
+"name": "Marlon Moraes",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Marlon Vera",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Martin Kampmann",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2"
+]
+},
+{
+"name": "Marvin Vettori",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Maryna Moroz",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Mateusz Gamrot",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Matheus Nicolau",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Matt Arroyo",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009"
+]
+},
+{
+"name": "Matt Brown",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Matt Frevola",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Matt Hamill",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2010",
+"u3"
+]
+},
+{
+"name": "Matt Hughes",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Matt Mitrione",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Matt Serra",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e3"
+]
+},
+{
+"name": "Mauricio Rua",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Mauricio Ruffy",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Max Holloway",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Maycee Barber",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Mayra Bueno Silva",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Megan Anderson",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e4"
+]
+},
+{
+"name": "Melvin Guillard",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Merab Dvalishvili",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Michael Bisping",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Michael Chandler",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Michael Chiesa",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Michael Johnson",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Michael McDonald",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e1",
+"e2"
+]
+},
+{
+"name": "Michael Morales",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Michael Page",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Michel Pereira",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Michelle Waterson",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Mickey Gall",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Miesha Tate",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Miguel Torres",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Mike Brown",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Mike Easton",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e1"
+]
+},
+{
+"name": "Mike Malott",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Mike Perry",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Mike Pyle",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Mike Swick",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010",
+"u3"
+]
+},
+{
+"name": "Mike Tyson",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e2",
+"e5"
+]
+},
+{
+"name": "Miranda Maverick",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Mirko Filipovic",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e2",
+"e3",
+"e6"
+]
+},
+{
+"name": "Mirsad Bektic",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Misha Cirkunov",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Mitch Gagnon",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Molly McCann",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Movsar Evloev",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Muhammad Ali",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Muhammad Mokaev",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Murilo Bustamante",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Murilo Rua",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Mustapha Al-Turk",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Myles Jury",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Nassourdine Imavov",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Natalia Silva",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Nate Diaz",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Nate Marquardt",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e2",
+"e3"
+]
+},
+{
+"name": "Nate Quarry",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Navajo Stirling",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Neil Magny",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Nick Diaz",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Nik Lentz",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Nikita Krylov",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e2",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Norifumi Yamamoto",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Norma Dumont",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Norman Parke",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Olivier Aubin-Mercier",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Omari Akhmedov",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Ovince Saint Preux",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Paddy Pimblett",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Paige VanZant",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Pannie Kianzad",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Pascal Krauss",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Pat Barry",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010",
+"u3",
+"e1",
+"e2"
+]
+},
+{
+"name": "Patricio Pitbull",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Patrick Cote",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2010",
+"e2"
+]
+},
+{
+"name": "Patrick Cummins",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Patrick Holohan",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Paul Craig",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Paul Felder",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Paulo Costa",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Paulo Filho",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Paulo Thiago",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2010",
+"u3"
+]
+},
+{
+"name": "Payton Talbott",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Pedro Munhoz",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Petr Yan",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Phil Baroni",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Phil Davis",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u3",
+"e1"
+]
+},
+{
+"name": "Quillan Salkilld",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Quinton Jackson",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Rafael Cavalcante",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Rafael Fiziev",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Rafael Natal",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Rafael dos Anjos",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Rameau Sokoudjou",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Randa Markos",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Randy Brown",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Randy Couture",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Raphael Assuncao",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Raquel Pennington",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Rashad Evans",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Rashid Magomedov",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Raul Rosas Jr",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Ray Borg",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Reinier de Ridder",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Renan Barao",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Renato Moicano",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Ricardo Almeida",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Ricardo Lamas",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Rich Clementi",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009"
+]
+},
+{
+"name": "Rich Franklin",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e6"
+]
+},
+{
+"name": "Rick Story",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Ricky Simon",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Roan Carneiro",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Rob Font",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e4",
+"e5"
+]
+},
+{
+"name": "Robbie Lawler",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Robert Whittaker",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Roger Huerta",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009"
+]
+},
+{
+"name": "Roman Dolidze",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Roman Kopylov",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Ronaldo Souza",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Ronda Rousey",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Rory MacDonald",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e1",
+"e2"
+]
+},
+{
+"name": "Rose Namajunas",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Ross Pearson",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Rousimar Palhares",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Roy Nelson",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010",
+"u3",
+"e1",
+"e2"
+]
+},
+{
+"name": "Royce Gracie",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Ruslan Magomedov",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Rustam Khabilov",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Ryan Bader",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e1",
+"e2"
+]
+},
+{
+"name": "Ryan LaFlare",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Ryo Chonan",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Sage Northcutt",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Sam Alvey",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Santiago Ponzinibbio",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Sara McMann",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Sarah Kaufman",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e1",
+"e2"
+]
+},
+{
+"name": "Scott Jorgensen",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3",
+"e1",
+"e2"
+]
+},
+{
+"name": "Sean Brady",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Sean McCorkle",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Sean O'Connell",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Sean O'Malley",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Sean Sherk",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009",
+"u2010",
+"u3"
+]
+},
+{
+"name": "Sean Strickland",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Sean Woodson",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Seo Hee Ham",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Sergei Pavlovich",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Serghei Spivac",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Sergio Pettis",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Shamil Gaziev",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Shane Carwin",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010",
+"u3"
+]
+},
+{
+"name": "Shara Magomedov",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Shavkat Rakhmonov",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Shawn Jordan",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Sodiq Yusuff",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e4",
+"e5"
+]
+},
+{
+"name": "Song Yadong",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Spencer Fisher",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Stefan Struve",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010",
+"u3",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Stephan Bonnar",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Stephen Erceg",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Stephen Thompson",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Steve Cantwell",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Stipe Miocic",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "TJ Dillashaw",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "TJ Grant",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e1",
+"e2"
+]
+},
+{
+"name": "Tabatha Ricci",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Tagir Ulanbekov",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Tai Tuivasa",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Taila Santos",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Takanori Gomi",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u3",
+"e2",
+"e6"
+]
+},
+{
+"name": "Takeya Mizugaki",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3",
+"e1",
+"e2"
+]
+},
+{
+"name": "Tank Abbott",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Tarec Saffiedine",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Tatiana Suarez",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Tatsuro Taira",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Tatsuya Kawajiri",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Tecia Torres",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Terry Etim",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2010"
+]
+},
+{
+"name": "Teruto Ishihara",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e3"
+]
+},
+{
+"name": "Thales Leites",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009",
+"e2",
+"e3"
+]
+},
+{
+"name": "Thiago Alves",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e2",
+"e3"
+]
+},
+{
+"name": "Thiago Santos",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e4"
+]
+},
+{
+"name": "Thiago Silva",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3"
+]
+},
+{
+"name": "Thiago Tavares",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u2009",
+"e2"
+]
+},
+{
+"name": "Thomas Almeida",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Tiequan Zhang",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Tim Boetsch",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009",
+"e2",
+"e3"
+]
+},
+{
+"name": "Tim Elliott",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e1",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Tim Kennedy",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e1",
+"e2"
+]
+},
+{
+"name": "Tim Means",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Tim Sylvia",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2009"
+]
+},
+{
+"name": "Timothy Johnson",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e3"
+]
+},
+{
+"name": "Tito Ortiz",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010",
+"u3",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Todd Duffee",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u2010",
+"e2",
+"e3",
+"e4"
+]
+},
+{
+"name": "Tom Aspinall",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Tom Breese",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Tom Duquesnoy",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e3"
+]
+},
+{
+"name": "Tony Ferguson",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Tracy Cortez",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e5"
+]
+},
+{
+"name": "Travis Browne",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3"
+]
+},
+{
+"name": "Tyron Woodley",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Tyson Fury",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e4"
+]
+},
+{
+"name": "Tyson Griffin",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Umar Nurmagomedov",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Uriah Hall",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Urijah Faber",
+"sex": "man",
+"cls": "Bantamweight",
+"games": [
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Uros Medic",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Valentina Shevchenko",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Valerie Letourneau",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Valter Walker",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Vicente Luque",
+"sex": "man",
+"cls": "Welterweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Virna Jandiroba",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Vitor Belfort",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2010",
+"u3",
+"e1",
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Vitor Petrino",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Viviane Araujo",
+"sex": "woman",
+"cls": "Women's Flyweight",
+"games": [
+"e4",
+"e5"
+]
+},
+{
+"name": "Vladimir Matyushenko",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u3"
+]
+},
+{
+"name": "Volkan Oezdemir",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Waldo Cortes-Acosta",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Walt Harris",
+"sex": "man",
+"cls": "Heavyweight",
+"games": [
+"e4",
+"e5"
+]
+},
+{
+"name": "Wanderlei Silva",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u3",
+"e1",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Will Brooks",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e3"
+]
+},
+{
+"name": "Wilson Gouveia",
+"sex": "man",
+"cls": "Light Heavyweight",
+"games": [
+"u2009",
+"u2010"
+]
+},
+{
+"name": "Wilson Reis",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2",
+"e3"
+]
+},
+{
+"name": "Yair Rodriguez",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5",
+"e6"
+]
+},
+{
+"name": "Yan Xiaonan",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e5",
+"e6"
+]
+},
+{
+"name": "Yana Santos",
+"sex": "woman",
+"cls": "Women's Bantamweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Yancy Medeiros",
+"sex": "man",
+"cls": "Lightweight",
+"games": [
+"e2",
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Yoel Romero",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"e1",
+"e2",
+"e3",
+"e4",
+"e6"
+]
+},
+{
+"name": "Yoshihiro Akiyama",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2010",
+"u3"
+]
+},
+{
+"name": "Youssef Zalal",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e6"
+]
+},
+{
+"name": "Yushin Okami",
+"sex": "man",
+"cls": "Middleweight",
+"games": [
+"u2009",
+"u2010",
+"u3"
+]
+},
+{
+"name": "Zabit Magomedsharipov",
+"sex": "man",
+"cls": "Featherweight",
+"games": [
+"e3",
+"e4",
+"e5"
+]
+},
+{
+"name": "Zach Makovsky",
+"sex": "man",
+"cls": "Flyweight",
+"games": [
+"e2"
+]
+},
+{
+"name": "Zhang Weili",
+"sex": "woman",
+"cls": "Women's Strawweight",
+"games": [
+"e4",
+"e5",
+"e6"
+]
+}
+]
+}

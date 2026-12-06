@@ -43,7 +43,7 @@ body.tracker-page .lbl { display: block; margin: 12px 0 6px; font: 700 12px var(
 .tr-side .rl.chl { max-height: 260px; }
 .wr, .ch { display: flex; align-items: center; gap: 10px; padding: 4px 8px 4px 4px; background: var(--surface-2); border: 2px solid transparent; cursor: pointer; }
 .wr:hover, .ch:hover { border-color: var(--accent); }
-.wimg { width: 40px; height: 40px; flex: 0 0 auto; background: #181828; outline: 2px solid var(--border-2); image-rendering: pixelated; }
+.wimg { width: 40px; height: 40px; flex: 0 0 auto; background: #181828; outline: 2px solid var(--border-2); }
 .wr .nm, .ch .nm { flex: 1; min-width: 0; font: 500 15px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wr .rec { font: 600 13px var(--font); color: var(--text-2); }
 .bdg { display: inline-flex; }
@@ -231,7 +231,7 @@ body.tracker-page .lbl { display: block; margin: 12px 0 6px; font: 700 12px var(
 
 /* photos on the card, and the rivalries */
 .faces { display: inline-flex; gap: 3px; flex: 0 0 auto; }
-.fs { width: 36px; height: 36px; background: #181828; outline: 2px solid var(--border-2); image-rendering: pixelated; object-fit: cover; }
+.fs { width: 36px; height: 36px; background: #181828; outline: 2px solid var(--border-2); object-fit: cover; }
 .faces.sm .fs { width: 22px; height: 22px; outline-width: 1px; }
 .sg-main .sd { display: inline-flex; align-items: center; gap: 8px; }
 .sg-main .sd.won .fs { outline-color: var(--yellow); }
@@ -1084,3 +1084,86 @@ img.cv.big { width: auto; min-width: 64px; max-width: 150px; height: 64px; }
 @media (max-width: 760px) {
   .tm-tools:has(> [data-act$="-edit"]) { display: none; }
 }
+
+/* MMA / Boxing mode */
+.mm-rec { font-style: normal; font-size: 12px; font-weight: 600; color: var(--text-2); margin-left: 6px; white-space: nowrap; }
+.tag.mm-ok { background: transparent; box-shadow: inset 0 0 0 2px var(--green); color: var(--green); }
+.tag.mm-rest { background: transparent; box-shadow: inset 0 0 0 2px var(--yellow); color: var(--yellow); }
+.tag.mm-rk { background: var(--accent); color: #fff; min-width: 34px; text-align: center; }
+.tag.mm-hot { background: transparent; box-shadow: inset 0 0 0 2px var(--green); color: var(--green); }
+.mm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.mm-champ { display: flex; align-items: center; gap: 14px; padding: 14px; border-bottom: 2px solid var(--border); flex-wrap: wrap; }
+.mm-champ h3 { margin: 2px 0; font: 400 28px var(--font-d); cursor: pointer; }
+.mm-ch-t { flex: 1; min-width: 160px; }
+.mm-ch-p img { width: 76px; height: 76px; object-fit: cover; outline: 2px solid var(--yellow); display: block; }
+.mm-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.mm-stat { padding: 6px 8px; background: var(--surface-2); border: 2px solid var(--border); }
+.mm-stat em { display: block; font: 700 10px var(--font); font-style: normal; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.mm-stat b { font: 400 22px/1.1 var(--font-d); color: #fff; }
+.mm-hist b { display: inline-block; min-width: 26px; font-weight: 700; }
+.mm-r-W { color: var(--green); } .mm-r-L { color: var(--accent); } .mm-r-D, .mm-r-NC { color: var(--muted); }
+.mm-fcs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 8px 0 12px; }
+.mm-fc { display: grid; gap: 4px; justify-items: center; padding: 10px; background: var(--surface-2); border: 2px solid var(--border); color: #fff; cursor: pointer; font: 500 15px var(--font); }
+.mm-fc:hover { border-color: var(--border-2); }
+.mm-fc.on { border-color: var(--yellow); background: var(--surface); }
+.mm-fc i { font-style: normal; font-size: 12px; color: var(--text-2); }
+.mm-fp img { width: 96px; height: 96px; object-fit: cover; display: block; }
+.mm-vs { font: 400 28px var(--font-d); color: var(--accent); }
+.mm-res .row { gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.mm-res .row > span { flex: 1; min-width: 120px; }
+.mm-rg { display: grid; min-width: 0; flex: 1; }
+.mm-rg b { font: 500 15px var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mm-rg i { font-style: normal; font-size: 12px; color: var(--muted); }
+.mm-recrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mm-tsetup { gap: 10px; flex-wrap: wrap; cursor: default; }
+.mm-champsel { max-width: 240px; }
+.mb-note { min-height: 20px; margin: 8px 0 0; }
+.mm-mode .tr-col, .mm-mode .tr-side, .mm-mode .panel { min-width: 0; }
+.mm-mode .ph { flex-wrap: wrap; row-gap: 6px; }
+.mm-mode .wr { flex-wrap: wrap; row-gap: 4px; }
+.mm-mode .wr .nm { flex: 1 1 130px; }
+@media (max-width: 760px) {
+  .mm-fcs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mm-vs { display: none; }
+  .mm-fp img { width: 72px; height: 72px; }
+  .mm-champsel { max-width: 100%; flex: 1 1 100%; }
+}
+/* MMA / Boxing: the structure of an event (main card, prelims, catchweight), the numbers of the events, the Results tab */
+.tag.mm-pos { background: transparent; box-shadow: inset 0 0 0 2px var(--yellow); color: var(--yellow); }
+.tag.mm-cw { background: transparent; box-shadow: inset 0 0 0 2px var(--accent); color: var(--text-2); }
+.sgs .mm-sep { list-style: none; padding: 5px 10px; font: 700 12px var(--font); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); background: var(--surface-3); border-left: 4px solid var(--red); }
+.mm-mc { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--font); color: var(--muted); }
+.mm-mc select { width: auto; min-width: 0; }
+.mm-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mm-sum { margin: 10px 14px 12px; }
+.pad .mm-sum { margin: 10px 0 0; }
+.mm-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; border-bottom: 2px solid var(--border); }
+.mm-ev { cursor: pointer; border-left: 4px solid var(--c, var(--red)); }
+.mm-ev .nm { display: grid; gap: 2px; }
+.mm-ev .nm i { font-style: normal; font-size: 12px; }
+.mm-evm { flex-basis: 100%; font-size: 13px; color: var(--muted); padding-left: 2px; }
+@media (max-width: 760px) {
+  .mm-filters { grid-template-columns: 1fr 1fr; }
+  .mm-filters .field { grid-column: 1 / -1; }
+  .mm-mc { flex: 1 1 100%; }
+}
+
+/* MMA / Boxing: the starter templates of the setup */
+.mm-starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.mm-starters .btn { display: grid; justify-items: start; gap: 2px; padding: 10px 12px; text-align: left; height: auto; }
+.mm-starters .btn b { font: 700 15px var(--font); }
+.mm-starters .btn span { font: 500 12px var(--font); color: var(--text-2); text-transform: none; letter-spacing: 0; }
+
+/* MMA / Boxing: choosing the weight class of a community roster */
+.mm-map { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid #1f1f33; }
+.mm-map > span { min-width: 0; }
+.mm-map i { color: #8a8aa6; font-style: normal; }
+.mm-map select { flex: 0 0 48%; max-width: 48%; }
+
+/* MMA / Boxing: records to complete in the setup */
+.mm-recfix { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-top: 1px solid #1f1f33; flex-wrap: wrap; }
+.mm-recfix .nm { flex: 1 1 140px; min-width: 0; }
+.mm-recfix .nm i { display: block; color: #8a8aa6; font-style: normal; font-size: 12px; }
+.mm-recfix label { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #8a8aa6; }
+.mm-recfix .mm-rin { width: 58px; padding: 6px; text-align: center; }
+.mm-recfix.done { opacity: .55; }

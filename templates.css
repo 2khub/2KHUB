@@ -20,3 +20,10 @@
 .tp-month i { display: block; font: 500 13px var(--font); font-style: normal; color: #fff; }
 .tp-month i::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--c); }
 .tp-month em { color: var(--muted); font-style: normal; }
+
+/* the mode of a template */
+.tp-mode { display: inline-block; margin-left: 6px; padding: 1px 6px; background: var(--surface-3); color: var(--text-2); font: 700 10px var(--font); text-transform: uppercase; letter-spacing: .06em; }
+.tp-mode.mma { background: var(--red); color: #fff; }
+#rc-mode[hidden] { display: none; }
+.templates-page .rc-tools .field { flex: 1 1 140px; max-width: 240px; min-width: 0; }
+@media (max-width: 760px) { .templates-page .rc-tools .field { max-width: none; flex-basis: 100%; } }

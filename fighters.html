@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fighter Rosters - 2UHub</title>
+  <meta name="description" content="Browse fighter rosters made by the community for the MMA / Boxing Tracker. Share your own.">
+  <meta name="theme-color" content="#0a0a14">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="hardcore.css">
+  <link rel="stylesheet" href="setup.css">
+  <link rel="stylesheet" href="rosters.css">
+  <link rel="stylesheet" href="templates.css">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body class="hc enter templates-page fighters-page">
+
+  <header class="hc-header" role="banner">
+    <a href="/" class="hc-logo" aria-label="2UHub home"><img src="images/px/logo.png" alt="2UHub"></a>
+    <nav class="hc-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="tools">Draft</a>
+      <a href="matchcard-generator">Match Cards</a>
+      <a href="story">Story</a>
+      <a href="rosters">Rosters</a>
+      <a href="multiplayer">Multiplayer</a>
+    </nav>
+    <div class="hc-header-actions">
+      <a class="btn btn-support btn-sm" href="https://buymeacoffee.com/2khub" target="_blank" rel="noopener">Support 2UHub</a>
+    </div>
+  </header>
+
+  <main class="rc">
+    <div class="rc-hero">
+      <h1 class="page-h1">Fighter rosters</h1>
+      <p class="lead">Fighters for the MMA / Boxing Tracker: their weight class, skill, record and photo. Add a roster to your universe, or share your own fighters.</p>
+    </div>
+    <div id="tp-for" class="rc-note" hidden>You are choosing fighters for your universe. <a href="tracker.html?mode=mma" class="tp-back">Back to the tracker</a></div>
+
+    <div class="rc-tools">
+      <input id="rc-search" class="field" type="search" placeholder="Search rosters..." aria-label="Search rosters" autocomplete="off">
+      <div class="seg" id="rc-filter"><button type="button" data-v="community" class="on">Community</button><button type="button" data-v="mine">Mine</button></div>
+      <select id="rc-sort" class="hc-select" aria-label="Sort"><option value="new">Newest</option><option value="big">Biggest</option><option value="az">A to Z</option></select>
+      <span class="grow"></span>
+      <label class="btn btn-steel btn-sm rc-file">Import file<input id="rc-import" type="file" accept=".json,application/json"></label>
+      <button type="button" class="btn btn-primary btn-sm" id="fr-share">Share my fighters</button>
+    </div>
+    <div id="rc-note" class="rc-note" hidden></div>
+    <div id="rc-grid" class="rc-grid"></div>
+  </main>
+
+  <footer class="hc-footer">
+    <div class="hc-footer-in">
+      <div class="hc-footer-grid">
+        <div>
+          <img src="images/px/logo.png" alt="2UHub Logo" class="fl">
+        </div>
+        <div>
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="/" class="fk">Home</a></li>
+            <li><a href="tools" class="fk">Draft Tool</a></li>
+            <li><a href="matchcard-generator" class="fk">Match Cards</a></li>
+            <li><a href="story" class="fk">Create a Story</a></li>
+            <li><a href="rosters" class="fk">Roster Community</a></li>
+            <li><a href="multiplayer" class="fk">Multiplayer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://www.reddit.com/user/2khub/" target="_blank" rel="noopener" class="fk">Reddit</a></li>
+            <li><a href="https://www.instagram.com/2khub.draft/" target="_blank" rel="noopener" class="fk">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@2khub.universe" target="_blank" rel="noopener" class="fk">TikTok</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy" class="fk">Privacy Policy</a></li>
+            <li><a href="terms" class="fk">Terms &amp; Conditions</a></li>
+            <li><a href="contact" class="fk">Contact</a></li>
+            <li><a href="report" class="fk">Report content</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="hc-footer-bottom">
+        <p>&copy; 2025-2026 2UHub. All rights reserved.</p>
+        <p>2UHub is an unofficial fan project and is not affiliated with, endorsed by, or sponsored by any wrestling promotion or video game company.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="hardcore.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js" defer></script>
+  <script src="imgstore.js"></script>
+  <script src="fighters.js"></script>
+  <script src="fighters-page.js" defer></script>
+  <script src="consent.js" defer></script>
+</body>
+</html>

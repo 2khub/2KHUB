@@ -1,4 +1,4 @@
--- 2UHub universe templates community (weekly shows, PPVs and titles, with their pictures).
+-- 2UHub universe templates community (weekly shows, PPVs and titles, with their pictures; for MMA / Boxing also its weight classes).
 -- Run this AFTER supabase/schema.sql: Supabase > SQL Editor > New query > paste this file > Run. It is safe to run again.
 -- It follows the roster community: signed-in people share under their display name, can delete their own, and can report others.
 
@@ -75,3 +75,21 @@ create trigger count_template_report after insert on public.template_reports for
 grant select on public.templates to anon, authenticated;
 grant insert, delete on public.templates to authenticated;
 grant insert on public.template_reports to authenticated;
+
+-- ---------------------------------------------------------------- modes: Pro Wrestling and MMA / Boxing templates live in the same table
+-- A template has a mode. Templates shared before this update are Pro Wrestling. An MMA / Boxing template also keeps its weight classes in data -> 'divisions'.
+alter table public.templates add column if not exists mode text not null default 'pro_wrestling';
+alter table public.templates drop constraint if exists templates_mode_check;
+alter table public.templates add constraint templates_mode_check check (mode in ('pro_wrestling', 'mma_boxing'));
+alter table public.templates add column if not exists division_count int generated always as (
+  case when jsonb_typeof(data -> 'divisions') = 'array' then jsonb_array_length(data -> 'divisions') else 0 end
+) stored;
+alter table public.templates drop constraint if exists templates_divisions_check;
+alter table public.templates add constraint templates_divisions_check check (
+  data -> 'divisions' is null or (jsonb_typeof(data -> 'divisions') = 'array' and jsonb_array_length(data -> 'divisions') <= 16)
+);
+alter table public.templates drop constraint if exists templates_mma_check;
+alter table public.templates add constraint templates_mma_check check (
+  mode <> 'mma_boxing' or (jsonb_typeof(data -> 'divisions') = 'array' and jsonb_array_length(data -> 'divisions') between 1 and 16)
+);
+create index if not exists templates_mode_idx on public.templates (mode, shared_at desc);

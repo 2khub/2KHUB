@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Universe Templates - 2UHub</title>
-  <meta name="description" content="Browse universe templates made by the community: weekly shows, PPVs and titles. Share your own.">
+  <meta name="description" content="Browse universe templates made by the community: shows, PPVs, weight classes and titles. Share your own.">
   <meta name="theme-color" content="#0a0a14">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="fonts.css">
@@ -35,11 +35,12 @@
   <main class="rc">
     <div class="rc-hero">
       <h1 class="page-h1">Universe templates</h1>
-      <p class="lead">The shows, PPVs and titles of a universe, with their pictures. Pick one for your universe, or share yours. The roster is chosen at the draft.</p>
+      <p class="lead">The shows, PPVs and titles of a universe, with their pictures. Pick one for your universe, or share yours. The roster or the fighters are added in the tracker.</p>
     </div>
     <div id="tp-for" class="rc-note" hidden>You are choosing a template for a new universe. <a href="tracker.html" class="tp-back">Back to the tracker</a></div>
 
     <div class="rc-tools">
+      <div class="seg" id="rc-mode" hidden><button type="button" data-v="all" class="on">All</button><button type="button" data-v="pro_wrestling">Pro Wrestling</button><button type="button" data-v="mma_boxing">MMA / Boxing</button></div>
       <input id="rc-search" class="field" type="search" placeholder="Search templates..." aria-label="Search templates" autocomplete="off">
       <div class="seg" id="rc-filter"><button type="button" data-v="community" class="on">Community</button><button type="button" data-v="mine">Mine</button></div>
       <select id="rc-sort" class="hc-select" aria-label="Sort"><option value="new">Newest</option><option value="big">Biggest</option><option value="az">A to Z</option></select>
@@ -97,6 +98,7 @@
   <script src="supabase-config.js"></script>
   <script src="auth.js" defer></script>
   <script src="imgstore.js"></script>
+  <script src="mma-starters.js"></script>
   <script src="templates.js"></script>
   <script src="templates-page.js" defer></script>
   <script src="consent.js" defer></script>

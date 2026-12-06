@@ -35,7 +35,7 @@
       on: { teams: true, draft: true, cases: true, stips: true, multi: true, record: false, rankings: false }
     },
     mma_boxing: {
-      id: 'mma_boxing', name: 'MMA / Boxing Tracker', pick: 'MMA / Boxing', ready: false,
+      id: 'mma_boxing', name: 'MMA / Boxing Tracker', pick: 'MMA / Boxing', ready: true,
       text: 'Fighters in weight classes, fight nights and numbered PPVs, with records and rankings.',
       t: { fighter: 'Fighter', fighters: 'Fighters', division: 'Weight class', divisions: 'Weight classes', event: 'Event', events: 'Events', title: 'Title', feud: 'Callout', feuds: 'Callouts' },
       on: { teams: false, draft: false, cases: false, stips: false, multi: false, record: true, rankings: true }
@@ -44,9 +44,11 @@
   function mode() { return MODES[U && U.mode] || MODES.pro_wrestling; }
   function term(k) { return mode().t[k]; }
   function feat(k) { return !!mode().on[k]; }
-  // MMA / Boxing is built step by step: until it is ready, only a tester (localStorage 2uhub_dev_mma = 1) can open it; everybody else goes back to the home page
+  // a mode that is not ready can only be opened by a tester (localStorage 2uhub_dev_mma = 1); everybody else goes back to the home page
   var MMA_HIDDEN = MODE_ID === 'mma_boxing' && !MODES.mma_boxing.ready && (function () { try { return localStorage.getItem('2uhub_dev_mma') !== '1'; } catch (e) { return true; } })();
   if (MMA_HIDDEN) { location.replace('index.html'); return; }
+  var MMA = MODE_ID === 'mma_boxing' ? window.TrackerMMA : null, M = null;   // the MMA / Boxing data, rules and screens (tracker-mma.js)
+  if (MODE_ID === 'mma_boxing' && !MMA) { location.replace('index.html'); return; }
 
   // ------------------------------------------------------------------ promos of the universe mode
   var PROMOS = [
@@ -163,6 +165,14 @@
     });
   }
   function blank() {
+    var b = blankPro();
+    if (MMA) {   // an MMA / Boxing universe: weight classes with a title each, PPVs without wrestling roles, no star ratings, no choice of template
+      var cl = MMA.classes(uid);
+      b.divisions = cl.divisions; b.titles = cl.titles; b.ppvs = MMA.ppvs(uid); b.mma = { rest: 12, num: MMA.numbering() }; b.ratings = false; b.chosen = true;
+    }
+    return b;
+  }
+  function blankPro() {
     return { v: 1, mode: MODE_ID, name: 'My Universe', setup: false, chosen: false, ratings: true, retired: [], moves: [], simlog: [], tourneys: [], step: 0, steps5: true, promoInit: true, shows: [], wrestlers: [], titles: [], reigns: [], ppvs: defaultPpvs(), shots: [], draftLog: [], stories: [], genYear: 0, startMonth: 0, drafts: {}, rivalries: [], rivSkip: [], teams: [], cards: {}, promoTypes: PROMOS.map(function (p) { return p.name; }), cur: { n: 0, i: 0 } };
   }
   function uid() { return Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
@@ -172,6 +182,15 @@
     d.mode = MODE_ID;   // saves from before the modes are Pro Wrestling; every other save belongs to the page that holds it
     var oldSteps = d.steps5 === undefined, oldPromos = d.promoInit === undefined, b = blank();
     Object.keys(b).forEach(function (k) { if (d[k] === undefined || d[k] === null) d[k] = b[k]; });
+    if (MMA) {
+      if (!d.mma || typeof d.mma !== 'object') d.mma = { rest: 12 };
+      if (!d.mma.rest) d.mma.rest = 12;
+      if (!d.mma.num || typeof d.mma.num !== 'object') d.mma.num = { on: false, prefix: 'Apex', start: 1 };   // saves from before the numbers keep their PPV names
+      if (!d.mma.num.prefix) d.mma.num.prefix = 'Apex'; if (!(d.mma.num.start >= 1)) d.mma.num.start = 1;
+      d.ratings = false;
+      d.wrestlers.concat(d.retired || []).forEach(function (w) { if (!w.rec0) w.rec0 = { w: 0, l: 0, d: 0 }; if (!w.rating) w.rating = 70; });
+      d.divisions.forEach(function (dv) { if (!d.titles.some(function (t) { return t.divId === dv.id && !t.interim; })) d.titles.push(MMA.mkTitle(uid, dv, false)); });
+    }
     // setups saved before the roster step existed
     if (oldSteps && !d.setup && d.step >= 2) d.step++;
     if (oldPromos && !d.promoTypes.length) d.promoTypes = b.promoTypes;
@@ -201,6 +220,12 @@
   var U = load();
   var S = { tab: 'show', calM: 0, lastMt: '1v1', rf: { q: '', show: '', align: '', tier: '', sex: '', champ: false, team: '' }, rs: { q: '', show: '' }, rv: { status: 'active' }, rt: { view: 'stars' }, tf: { q: '', show: '', align: '', champ: false } };
   var SIM = false;   // true while a simulation runs: nothing is drawn or saved until it is over
+  if (MMA) document.body.classList.add('mm-mode');
+  if (MMA) M = MMA.make({
+    HC: HC, esc: esc, S: S, U: function () { return U; }, uid: uid, save: save, render: render, modal: modal, div: div, segBtns: segBtns, coverField: coverField, cover: cover, wImg: wImg, empty: empty, byName: byName,
+    wById: wById, tById: tById, wName: wName, wk: wk, wkShort: wkShort, allW: allW, isLive: isLive, openReign: openReign, setChampion: setChampion, applyEffect: applyEffect, undoEffect: undoEffect, dropCards: dropCards,
+    ppvById: ppvById, isPastDay: isPastDay, instances: instances, curInst: curInst, instByKey: instByKey, instAbs: instAbs, showById: showById, titlesOf: titlesOf, consequences: consequences, fixCur: fixCur, PALETTE: PALETTE, DAY: DAY, DAYL: DAYL, MON: MON, get DIE() { return DIE; }
+  });
   // the universe is written with its pictures replaced by references (see imgstore.js), so a lot of pictures can never fill the 5 MB of the browser
   function persist(o) { try { localStorage.setItem(KEY, window.ImgStore ? ImgStore.pack(o) : JSON.stringify(o)); return true; } catch (e) { return false; } }
   var saveAgain = null;
@@ -214,6 +239,7 @@
   }
 
   function firstShows() {
+    if (MMA) return MMA.series(uid);
     var d = HC.DEFAULT_BRANDS;
     return [
       { id: uid() + 'a', name: d[0].name, color: d[0].color, cover: '', kind: 'weekly', day: 0 },
@@ -240,11 +266,15 @@
   // the shows of a week in the order of their days: every weekly show on its day, PPVs on the day they were placed
   function instances(n) {
     var out = [];
-    weekly().forEach(function (s, i) { out.push({ key: n + ':' + s.id, show: s, ppv: null, n: n, day: s.day, o: i }); });
+    weekly().forEach(function (s, i) {
+      if (s.every > 1 && (n % s.every) !== (s.off || 0) && !U.cards[n + ':' + s.id]) return;   // an event series that is every few weeks (a card that was played stays)
+      out.push({ key: n + ':' + s.id, show: s, ppv: null, n: n, day: s.day, o: i });
+    });
     U.ppvs.filter(function (p) { return p.at === n; }).forEach(function (p, i) { out.push({ key: n + ':p' + p.id, show: p, ppv: p, n: n, day: p.day, o: 100 + i }); });
     out.sort(function (a, b) { return (a.day - b.day) || (a.o - b.o); });
     return out;
   }
+  function evTitle(inst) { return M ? M.evName(inst) : inst.show.name; }
   function curInst() {
     var list = instances(U.cur.n);
     if (!list.length) return null;
@@ -252,13 +282,19 @@
     if (U.cur.i < 0) U.cur.i = 0;
     return list[U.cur.i];
   }
+  // the open event must exist: after the schedule changed, the universe moves on to the next week that has one
+  function fixCur() {
+    if (!U.setup || curInst()) return;
+    var n = U.cur.n, g = 0; while (!instances(n).length && g++ < 120) n++;
+    U.cur.n = n; U.cur.i = 0;
+  }
   function instByKey(key) { var n = parseInt(key, 10); return instances(n).filter(function (x) { return x.key === key; })[0] || null; }
   // the show after (dir 1) or before (dir -1) the current one, or null at the very start
   function stepPos(dir) {
     var n = U.cur.n, i = U.cur.i;
-    if (dir > 0) { if (i + 1 < instances(n).length) i++; else { n++; i = 0; } }
+    if (dir > 0) { if (i + 1 < instances(n).length) i++; else { n++; i = 0; for (var g = 0; g < 60 && !instances(n).length; g++) n++; } }   // weeks without an event are skipped
     else if (i > 0) i--;
-    else if (n > 0) { n--; i = Math.max(0, instances(n).length - 1); }
+    else if (n > 0) { n--; for (var g2 = 0; g2 < 60 && n > 0 && !instances(n).length; g2++) n--; i = Math.max(0, instances(n).length - 1); }
     else return null;
     return { n: n, i: i };
   }
@@ -273,10 +309,10 @@
     if (!from || !to || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { apply(); return; }
     busy = true;
     var ov = div('wk-fx');
-    ov.innerHTML = '<div class="wk-card" role="status" aria-label="Moving to the next show"><div class="wk-head"><span class="wk-title">' + esc(wk(from.n)) + '</span><span class="wk-count">' + (dir > 0 ? 'Next show' : 'Previous show') + '</span></div>' +
+    ov.innerHTML = '<div class="wk-card" role="status" aria-label="Moving to the next ' + (M ? 'event' : 'show') + '"><div class="wk-head"><span class="wk-title">' + esc(wk(from.n)) + '</span><span class="wk-count">' + (dir > 0 ? (M ? 'Next event' : 'Next show') : (M ? 'Previous event' : 'Previous show')) + '</span></div>' +
       '<div class="wk-view"></div>' +
-      '<div class="wk-foot"><span class="wk-sh1" style="--c:' + esc(from.show.color) + '">' + esc(from.show.name) + '<em>' + DAYL[from.day] + '</em></span><i class="wk-arrow">' + (dir > 0 ? '&#9654;' : '&#9664;') + '</i>' +
-      '<span class="wk-sh1 wk-to" style="--c:' + esc(to.show.color) + '">' + esc(to.show.name) + '<em>' + DAYL[to.day] + (to.ppv ? ' · PPV' : '') + '</em></span></div></div>';
+      '<div class="wk-foot"><span class="wk-sh1" style="--c:' + esc(from.show.color) + '">' + esc(evTitle(from)) + '<em>' + DAYL[from.day] + '</em></span><i class="wk-arrow">' + (dir > 0 ? '&#9654;' : '&#9664;') + '</i>' +
+      '<span class="wk-sh1 wk-to" style="--c:' + esc(to.show.color) + '">' + esc(evTitle(to)) + '<em>' + DAYL[to.day] + (to.ppv ? ' · PPV' : '') + '</em></span></div></div>';
     document.body.appendChild(ov);
     var view = ov.querySelector('.wk-view'), titleEl = ov.querySelector('.wk-title'), countEl = ov.querySelector('.wk-count');
     var pos = { n: from.n, d: from.day }, passed = 0, timers = [], finished = false, hops = 0, wkEl;
@@ -341,8 +377,8 @@
     var cd = inst && U.cards[inst.key];
     if (inst && inst.ppv && inst.ppv.role === 'draft' && !U.drafts[inst.ppv.id]) { HC.toast('Do the draft first, or skip it.', 'warning'); return; }
     if (!cd || !cd.segs.length) { if (inst) { cd = U.cards[inst.key] = cd || { segs: [] }; cd.locked = true; } }
-    else if (!cd.locked) { HC.toast('Lock the card first, then choose the winners.', 'warning'); return; }
-    else if (pendingWinners(cd)) { HC.toast('Choose the winner of every match first (' + pendingWinners(cd) + ' left).', 'warning'); return; }
+    else if (!cd.locked) { HC.toast(M ? 'Lock the card first, then enter the results.' : 'Lock the card first, then choose the winners.', 'warning'); return; }
+    else if (pendingWinners(cd)) { HC.toast(M ? 'Enter the result of every bout first (' + pendingWinners(cd) + ' left).' : 'Choose the winner of every match first (' + pendingWinners(cd) + ' left).', 'warning'); return; }
     else if (cd.segs.some(function (x) { return x.prizeWait; })) { HC.toast('Choose the title that each winner goes for first.', 'warning'); return; }
     else if (pendingRatings(cd)) { HC.toast('Rate every match and promo first (' + pendingRatings(cd) + ' left).', 'warning'); return; }
     var to = instances(pos.n)[pos.i];
@@ -407,6 +443,7 @@
           var sg = c.segs[j];
           removeRivEntries(sg.id);
           releaseContracts(sg);
+          if (M && sg.mx) M.undoMx(sg.mx);
           if (sg.t === 'p') undoPromo(sg.eff);
           else if (sg.eff) { if (!undoEffect(sg.eff)) return false; sg.eff = null; }
         }
@@ -1025,6 +1062,7 @@
   }
   // plays the show that is open: books it, locks it, chooses the winners and the ratings. Returns '' or the reason to stop.
   function simShow(inst, st) {
+    if (M) return M.simShow(inst, st);
     var c = U.cards[inst.key] || (U.cards[inst.key] = { segs: [] });
     if (!c.locked) {
       if (inst.ppv && inst.ppv.role === 'draft' && !U.drafts[inst.ppv.id]) { if (SIMOPT.skipDraft) U.drafts[inst.ppv.id] = true; else return 'draft'; }
@@ -1063,14 +1101,14 @@
       var guard = 0;
       while (guard++ < 400) {
         var inst = curInst(); if (!inst || instAbs(inst) >= target || (limit && st.shows >= limit)) break;
-        if (st.shows % 6 === 0) { OVC = null; SIMOV = ovAll(); }   // overness is worked out again every few shows
+        if (!M && st.shows % 6 === 0) { OVC = null; SIMOV = ovAll(); }   // overness is worked out again every few shows
         stop = simShow(inst, st); if (stop) break;
         var pos = stepPos(1); if (!pos) break;
         U.cur.n = pos.n; U.cur.i = pos.i; ensureYears();
       }
     } finally { SIM = false; BULK = null; HC.toast = oldToast; SIMOV = null; SIMOPT = {}; OVC = null; }
     // the rating and the crowd of every show that was played
-    var stats = {}; playedShows().forEach(function (p) { stats[p.inst.key] = p; });
+    var stats = {}; if (!M) playedShows().forEach(function (p) { stats[p.inst.key] = p; });
     st.log.forEach(function (e) { var p = stats[e.key]; if (p && p.rating !== null) { e.rating = p.rating; e.att = p.att; e.sold = p.sold; } });
     var end0 = curInst() ? instAbs(curInst()) : target;
     // the reports are kept in the Office (the last 8 simulations)
@@ -1079,9 +1117,9 @@
     save();
     function finish() {
       S.tab = 'show'; render(); window.scrollTo(0, 0);
-      var lines = ['Shows played: ' + st.shows + '.', 'Matches: ' + st.matches + '.', 'Title changes: ' + st.titles + '.', 'Feuds started: ' + st.started + ', feuds ended: ' + st.ended + '.'];
+      var lines = M ? M.simLines(st) : ['Shows played: ' + st.shows + '.', 'Matches: ' + st.matches + '.', 'Title changes: ' + st.titles + '.', 'Feuds started: ' + st.started + ', feuds ended: ' + st.ended + '.'];
       if (stop === 'draft') lines.push('It stopped at a draft night: do the draft (or skip it) and then simulate again.');
-      lines.push('The report of every show is kept in the Office, History, Simulations.');
+      if (!M) lines.push('The report of every show is kept in the Office, History, Simulations.');
       consequences('Simulation done', lines);
     }
     playSim(st.log, start0, end0, finish);
@@ -1125,7 +1163,7 @@
       mark(d);
       bar.style.width = Math.min(100, Math.round((abs - from) * 100 / days)) + '%';
       var list = byDay[abs];
-      if (list) { shown += list.length; countEl.textContent = shown + ' of ' + log.length + ' shows'; report(list); timer = setTimeout(next, pause); return; }
+      if (list) { shown += list.length; countEl.textContent = shown + ' of ' + log.length + (M ? ' events' : ' shows'); report(list); timer = setTimeout(next, pause); return; }
       countEl.textContent = (abs - from) + (abs - from === 1 ? ' day' : ' days'); timer = setTimeout(next, tick);
     }
     function next() { abs++; if (abs > to) { setTimeout(finishNow, 350); return; } step(); }
@@ -1139,13 +1177,13 @@
     if (n - U.cur.n > SIM_MAX_WEEKS) { HC.toast('You can simulate up to one year (' + SIM_MAX_WEEKS + ' weeks) at a time.', 'warning'); return; }
     var weeks = n - U.cur.n, ppvs = list.filter(function (x) { return x.ppv; }).length;
     var body = div('sim-warn'), one = list.length === 1;
-    body.innerHTML = '<p>This plays <b>' + (one ? esc(list[0].show.name) : list.length + ' shows') + '</b> (' + (one ? esc(DAYL[list[0].day] + ', ' + wkShort(list[0].n)) : ppvs + (ppvs === 1 ? ' PPV' : ' PPVs')) + ')' + (one ? ' and moves on to the next show.' : ' from <b>' + esc(wkShort(ci.n)) + '</b> up to <b>' + esc(DAYL[day] + ', ' + wkShort(n)) + '</b>, ' + weeks + (weeks === 1 ? ' week' : ' weeks') + ' ahead.') + '</p>' +
-      '<ul><li>Every card is booked at random: feuds and title matches first, then other matches. Matches you already booked on the current show are kept.</li>' +
+    body.innerHTML = '<p>This plays <b>' + (one ? esc(evTitle(list[0])) : list.length + (M ? ' events' : ' shows')) + '</b> (' + (one ? esc(DAYL[list[0].day] + ', ' + wkShort(list[0].n)) : ppvs + (ppvs === 1 ? ' PPV' : ' PPVs')) + ')' + (one ? ' and moves on to the next ' + (M ? 'event.' : 'show.') : ' from <b>' + esc(wkShort(ci.n)) + '</b> up to <b>' + esc(DAYL[day] + ', ' + wkShort(n)) + '</b>, ' + weeks + (weeks === 1 ? ' week' : ' weeks') + ' ahead.') + '</p>' +
+      '<ul>' + (M ? M.simBullets() : '<li>Every card is booked at random: feuds and title matches first, then other matches. Matches you already booked on the current show are kept.</li>' +
       '<li>The winners and the ratings are random, but the more over a superstar is, the more often they win. Champions can lose their titles, feuds heat up, start and end, and superstars can move up a level.</li>' +
       '<li class="sim-bad"><b>It cannot be undone.</b> Every simulated show is locked and becomes part of your history.</li>' +
       '<li>The last match of a storyline is played with the ending its contract planned.</li>' +
-      '<li>It stops at a draft night so you can play it.</li></ul>' + (list.some(function (x) { return x.ppv && x.ppv.role === 'draft' && !U.drafts[x.ppv.id]; }) ? '<label class="chk"><input type="checkbox" id="sim-skipdraft"> Skip the draft night instead (nobody changes show)</label>' : '');
-    modal(one ? 'Simulate this show?' : 'Simulate to this day?', body, [{ label: 'Cancel', kind: 'steel' }, { label: 'Simulate ' + list.length + (list.length === 1 ? ' show' : ' shows'), kind: 'danger', onClick: function () { var sk = body.querySelector('#sim-skipdraft'); simulate(target, o.limit, { skipDraft: !!(sk && sk.checked) }); } }]);
+      '<li>It stops at a draft night so you can play it.</li>') + '</ul>' + (list.some(function (x) { return x.ppv && x.ppv.role === 'draft' && !U.drafts[x.ppv.id]; }) ? '<label class="chk"><input type="checkbox" id="sim-skipdraft"> Skip the draft night instead (nobody changes show)</label>' : '');
+    modal(one ? (M ? 'Simulate this event?' : 'Simulate this show?') : 'Simulate to this day?', body, [{ label: 'Cancel', kind: 'steel' }, { label: 'Simulate ' + list.length + (M ? (list.length === 1 ? ' event' : ' events') : (list.length === 1 ? ' show' : ' shows')), kind: 'danger', onClick: function () { var sk = body.querySelector('#sim-skipdraft'); simulate(target, o.limit, { skipDraft: !!(sk && sk.checked) }); } }]);
   }
 
   function bookSuggestion(rid) {
@@ -2570,7 +2608,7 @@
       return { id: uid() + 't' + i, name: String(x.name || 'Title').slice(0, 40), cover: timg(x.cover), pos: pos, tag: pos === 'tag' || pos === 'wtag', sex: x.sex === 'woman' ? 'woman' : 'man', showId: sh ? sh.id : '' };
     });
     U.reigns = []; U.genYear = 0; U.name = String(t.name || U.name).slice(0, 30); U.chosen = true; U.step = 0;
-    U.mode = MODE_ID;   // templates are for Pro Wrestling until the MMA templates exist
+    U.mode = MODE_ID;
     return true;
   }
   function choiceHTML() {
@@ -2584,12 +2622,12 @@
     var bar = $('tr-bar');
     if (needsChoice()) { bar.innerHTML = '<div class="tr-name">New universe</div>'; return; }
     if (!U.setup) {
-      bar.innerHTML = '<div class="tr-name">Set up your universe</div><ol class="tr-steps">' + STEPS.map(function (s, i) {
+      bar.innerHTML = '<div class="tr-name">Set up your universe</div><ol class="tr-steps">' + (M ? M.STEPS : STEPS).map(function (s, i) {
         return '<li class="' + (i === U.step ? 'on' : i < U.step ? 'done' : '') + '"><span>' + (i + 1) + '</span>' + s + '</li>';
       }).join('') + '</ol>';
       return;
     }
-    var tabs = [['show', 'Show'], ['roster', 'Roster'], ['feuds', 'Feuds'], ['titles', 'Titles'], ['calendar', 'Calendar'], ['office', 'Office'], ['settings', 'Settings']];
+    var tabs = M ? M.tabs : [['show', 'Show'], ['roster', 'Roster'], ['feuds', 'Feuds'], ['titles', 'Titles'], ['calendar', 'Calendar'], ['office', 'Office'], ['settings', 'Settings']];
     bar.innerHTML = '<div class="tr-name">' + esc(U.name) + '</div><nav class="tr-tabs" aria-label="Tracker">' + tabs.map(function (t) {
       return '<button type="button" data-act="tab" data-v="' + t[0] + '"' + (S.tab === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>';
     }).join('') + '</nav>';
@@ -2668,6 +2706,7 @@
   function render() {
     if (SIM) return;
     OVC = null;
+    if (M) M.refresh();
     if (U.stories) syncStories();
     renderBar();
     var v = $('tr-view'), vk = viewKey();
@@ -2676,7 +2715,7 @@
     document.title = mode().name + ' - 2UHub';
     if (needsChoice()) { v.innerHTML = choiceHTML(); return; }
     if (!U.setup) { lastSub = null; v.innerHTML = wizardHTML(); return; }
-    v.innerHTML = S.tab === 'roster' ? rosterHTML(true) : S.tab === 'feuds' ? feudsHTML() : S.tab === 'titles' ? titlesHTML() : S.tab === 'calendar' ? calendarHTML() : S.tab === 'office' ? officeHTML() : S.tab === 'settings' ? settingsHTML() : showHTML();
+    v.innerHTML = M ? (S.tab === 'calendar' ? calendarHTML() : M.view(S.tab)) : S.tab === 'roster' ? rosterHTML(true) : S.tab === 'feuds' ? feudsHTML() : S.tab === 'titles' ? titlesHTML() : S.tab === 'calendar' ? calendarHTML() : S.tab === 'office' ? officeHTML() : S.tab === 'settings' ? settingsHTML() : showHTML();
     var sp = subPos();
     if (sp && lastSub && lastSub.t === S.tab && lastSub.k !== sp.k && !v.classList.contains('tr-in')) {
       var el = v.querySelector('.tr-sub');
@@ -3458,7 +3497,7 @@
         var c = ppvIn(base + i);
         return '<button type="button" class="cal-mb' + (base + i === mi ? ' on' : '') + '" data-act="cal-goto" data-m="' + (base + i) + '">' + mm + (c ? '<i>' + c + '</i>' : '') + '</button>';
       }).join('') + '</span>' + (U.setup ? '<button type="button" class="btn btn-steel btn-sm" data-act="cal-now">Today</button>' : '') + '</div>';
-    var legend = '<div class="cal-legend">' + weekly().map(function (s) { return '<span class="cal-chip" style="--c:' + esc(s.color) + '">' + cover(s, 'xs') + '<b>' + esc(s.name) + '</b><em>' + DAY[s.day] + '</em></span>'; }).join('') + '</div>';
+    var legend = '<div class="cal-legend">' + weekly().map(function (s) { return '<span class="cal-chip" style="--c:' + esc(s.color) + '">' + cover(s, 'xs') + '<b>' + esc(s.name) + '</b><em>' + DAY[s.day] + (M ? ', ' + M.everyText(s) : '') + '</em></span>'; }).join('') + '</div>';
     var head = '<div class="cal-h"></div>' + DAY.map(function (d) { return '<div class="cal-h">' + d + '</div>'; }).join(''), rows = '';
     for (var w = 0; w < 4; w++) {
       var n = mi * 4 + w;
@@ -3470,13 +3509,13 @@
             (o.cover ? '<img class="cal-blur" src="' + esc(o.cover) + '" alt="" loading="lazy" decoding="async"><img class="cal-bg" src="' + esc(o.cover) + '" alt="" loading="lazy" decoding="async">' : '<i class="cal-ini">' + esc(HC.abbr(o.name)) + '</i>') +
             '<b>' + (ppv ? '&#9733; ' : '') + esc(o.name) + '</b></span>';
         }
-        var slots = weekly().filter(function (s) { return s.day === d; }).map(function (s) { return slot(s, false); }).join('') +
+        var slots = instances(n).filter(function (x) { return !x.ppv && x.day === d; }).map(function (x) { return slot(x.show, false); }).join('') +
           U.ppvs.filter(function (p) { return p.at === n && p.day === d; }).map(function (p) { return slot(p, true); }).join('');
         rows += '<div class="cal-d' + (slots ? ' has-ev' : '') + (U.setup && n === U.cur.n && d === now ? ' now' : '') + (U.setup && n < U.cur.n ? ' past' : '') + '" role="button" tabindex="0" data-act="cal-day" data-n="' + n + '" data-d="' + d + '">' + slots + '</div>';
       }
     }
-    return rib + '<div class="tr-sub"><div class="cal-head"><h3>' + MONL[m] + '</h3><span class="muted">Year ' + y + ' · ' + ppvIn(mi) + ' PPV' + (ppvIn(mi) === 1 ? '' : 's') + ' this month</span>' + legend + '</div>' +
-      '<p class="muted cal-help">Click a day to add a PPV there. Click a PPV to edit or remove it.' + (U.ppvs.some(function (x) { return x.role; }) ? '' : ' <button type="button" class="link-btn" data-act="ppv-defaults">Add the big events</button>') + '</p><div class="cal">' + head + rows + '</div></div>';
+    return rib + '<div class="tr-sub"><div class="cal-head"><h3>' + MONL[m] + '</h3><span class="muted">Year ' + y + ' · ' + ppvIn(mi) + ' PPV' + (ppvIn(mi) === 1 ? '' : 's') + ' this month' + (M ? ' · ' + M.yearNote(y) + ' this year' : '') + '</span>' + legend + '</div>' +
+      '<p class="muted cal-help">Click a day to add a PPV there. Click a PPV to edit or remove it.' + ((M ? U.ppvs.length : U.ppvs.some(function (x) { return x.role; })) ? '' : ' <button type="button" class="link-btn" data-act="ppv-defaults">Add the big events</button>') + '</p><div class="cal">' + head + rows + '</div></div>';
   }
 
   // ---- settings
@@ -3536,12 +3575,13 @@
       '<div class="tr-col">' + showsPanelHTML() +
       '<section class="panel"><div class="ph"><span class="grow">Data</span></div><div class="pad row wrap"><button type="button" class="btn btn-steel btn-sm" data-act="export">Export file</button>' +
       '<label class="btn btn-steel btn-sm file-btn">Import file<input type="file" accept="application/json,.json" id="u-import" hidden></label>' +
-      (window.IS_UTRACKER ? '' : '<a class="btn btn-steel btn-sm" href="templates.html">Share as a template</a>') + '<span class="grow"></span>' +
+      (window.IS_UTRACKER ? '' : '<a class="btn btn-steel btn-sm" href="templates.html?mode=pro">Share as a template</a>') + '<span class="grow"></span>' +
       '<button type="button" class="btn btn-danger btn-sm" data-act="reset">Delete universe</button></div></section></div></div>';
   }
 
   // ---- first-time setup
   function wizardHTML() {
+    if (M) return M.wizard(startHTML, calendarHTML);
     var step = U.step, body;
     if (step === 0) {
       body = '<section class="panel"><div class="ph"><span class="grow">Your universe</span></div><div class="pad"><label class="lbl" for="u-name">Name</label><input id="u-name" class="field" maxlength="30" value="' + esc(U.name) + '">' +
@@ -3686,11 +3726,14 @@
       Object.keys(groups).forEach(function (k) {
         var g = groups[k].slice().sort(function (a, b) { return a.at - b.at; }), bs = g[0], at = (bs.at % 48) + yy * 48;
         if (yy <= Math.floor(bs.at / 48) || g.some(function (pv) { return pv.at === at; })) return;
-        U.ppvs.push({ id: uid() + (bs.role || 'e'), name: bs.name, color: bs.color, cover: bs.cover, at: at, day: bs.day, role: bs.role, yearly: bs.yearly, rec: k });
+        var cp = { id: uid() + (bs.role || 'e'), name: bs.name, color: bs.color, cover: bs.cover, at: at, day: bs.day, role: bs.role, yearly: bs.yearly, rec: k };
+        if (M) { cp.sub = bs.sub; cp.mainN = bs.mainN; }
+        U.ppvs.push(cp);
         added++;
       });
     }
     U.genYear = Math.max(U.genYear || 0, upto);
+    if (M) M.refresh();
     return added;
   }
   // once the universe runs, the copies are yours to change or delete: only the missing years are added
@@ -3722,10 +3765,12 @@
     U.ppvs.forEach(function (pv) { if (pv.role === 'draft') { pv.at = n0 + 48; pv.day = startDay; } });
     U.reigns.forEach(function (g) { if (g.start < n0 && g.end === null) { g.start = n0; g.sd = 0; g.init = true; } });
     U.setup = true; U.cur = { n: n0, i: 0 }; S.tab = 'show'; U.genYear = 0;
+    fixCur();
     ensureYears();
     save(); render(); window.scrollTo(0, 0);
   }
   function stepNext() {
+    if (M) { var why = M.stepCheck(U.step); if (why) { HC.toast(why, 'warning'); return; } U.step++; save(); render(); window.scrollTo(0, 0); return; }
     if (U.step === 0) {
       if (!U.name.trim()) { HC.toast('Give your universe a name.', 'warning'); return; }
       if (!weekly().length) { HC.toast('Add at least one weekly show.', 'warning'); return; }
@@ -3943,18 +3988,18 @@
   // a PPV is created on a day of the calendar and edited or removed by clicking it there
   function isPastDay(n, day) { var ci = U.setup && curInst(); return !!ci && absDay(n, day) < instAbs(ci); }
   function editPpv(id, at, day) {
+    if (M) { M.editPpv(id, at, day); return; }
     var p = id ? ppvById(id) : null;
     if (p && isPastDay(p.at, p.day)) { HC.toast('This show has been played. Past shows are locked.', 'warning'); return; }
     var d = p ? { name: p.name, color: p.color, cover: p.cover, at: p.at, day: p.day, role: p.role || '' } : { name: '', color: '#ffc72c', cover: '', at: at, day: day, role: '' };
     var body = div('fe'), yb = Math.floor(d.at / 48) * 48;
     body.innerHTML = '<label class="lbl" for="pe-name">Name</label><input id="pe-name" class="field" maxlength="28" autocomplete="off" placeholder="e.g. Grand Showdown">' +
-      '<label class="lbl" for="pe-role">Special event</label><select id="pe-role" class="hc-select">' + PPV_ROLES.map(function (r) { return '<option value="' + r[0] + '">' + esc(r[1]) + '</option>'; }).join('') + '</select>' +
+      (M ? '' : '<label class="lbl" for="pe-role">Special event</label><select id="pe-role" class="hc-select">' + PPV_ROLES.map(function (r) { return '<option value="' + r[0] + '">' + esc(r[1]) + '</option>'; }).join('') + '</select>') +
       '<label class="lbl" for="pe-month">Month</label><select id="pe-month" class="hc-select">' + MON.map(function (m, i) { return '<option value="' + i + '">' + m + '</option>'; }).join('') + '</select>' +
       '<label class="lbl" for="pe-week">Week</label><select id="pe-week" class="hc-select">' + [0, 1, 2, 3].map(function (i) { return '<option value="' + i + '">Week ' + (i + 1) + '</option>'; }).join('') + '</select>' +
       '<label class="lbl">Day</label>' + segBtns('pe-day', 'day', DAY.map(function (x, i) { return [String(i), x]; }), String(d.day)) +
       '<label class="lbl" for="pe-color">Colour</label><input id="pe-color" type="color" class="show-color"><label class="lbl">Cover picture (optional)</label>';
-    body.querySelector('#pe-name').value = d.name; body.querySelector('#pe-role').value = d.role || '';
-    body.querySelector('#pe-role').addEventListener('change', function (e) { d.role = e.target.value; }); body.querySelector('#pe-color').value = d.color; body.querySelector('#pe-month').value = String(Math.floor((d.at % 48) / 4)); body.querySelector('#pe-week').value = String(d.at % 4);
+    body.querySelector('#pe-name').value = d.name; if (!M) { body.querySelector('#pe-role').value = d.role || ''; body.querySelector('#pe-role').addEventListener('change', function (e) { d.role = e.target.value; }); } body.querySelector('#pe-color').value = d.color; body.querySelector('#pe-month').value = String(Math.floor((d.at % 48) / 4)); body.querySelector('#pe-week').value = String(d.at % 4);
     body.querySelector('#pe-day').classList.add('days');
     var cf = coverField(d, false, function () { return d.color; }); body.appendChild(cf);
     body.querySelector('#pe-day').addEventListener('click', function (e) {
@@ -3994,8 +4039,8 @@
   function dayDialog(n, day) {
     var body = div('fe'), m;
     var ins = instances(n).filter(function (x) { return x.day === day; });
-    body.innerHTML = '<span class="lbl">Shows this day</span>' + (ins.length ? ins.map(function (x) {
-      return '<div class="row">' + cover(x.show, 'sm') + '<b>' + esc(x.show.name) + '</b><span class="tag">' + (x.ppv ? 'PPV' : 'Weekly') + '</span><span class="grow"></span>' +
+    body.innerHTML = '<span class="lbl">' + (M ? 'Events this day' : 'Shows this day') + '</span>' + (ins.length ? ins.map(function (x) {
+      return '<div class="row">' + cover(x.show, 'sm') + '<b>' + esc(evTitle(x)) + '</b><span class="tag">' + (x.ppv ? 'PPV' : M ? 'Fight night' : 'Weekly') + '</span><span class="grow"></span>' +
         (isPastDay(n, day) ? '<span class="muted">Played</span>' : (U.setup ? '<button type="button" class="btn btn-steel btn-sm" data-x="go" data-key="' + esc(x.key) + '">Go to</button>' : '') +
         (x.ppv ? '<button type="button" class="btn btn-steel btn-sm" data-x="edit" data-id="' + x.ppv.id + '">Edit</button>' : '')) + '</div>';
     }).join('') : '<p class="muted">Nothing is scheduled.</p>') + (isPastDay(n, day) ? '' : '<div class="row"><button type="button" class="btn btn-primary btn-sm" data-x="add">+ Add a PPV on this day</button>' +
@@ -4597,6 +4642,7 @@
     var b = e.target.closest('[data-act]');
     if (!b || b.disabled) return;
     var a = b.dataset.act, id = b.dataset.id, inst;
+    if (M && M.act(a, b, e)) return;
     switch (a) {
       case 'seg-rate': setRate(id, +b.dataset.v); break;
       case 'seg-rand': randomWinner(id); break;
@@ -4695,7 +4741,7 @@
       }
       case 'promo-del': U.promoTypes.splice(+b.dataset.i, 1); save(); render(); break;
       case 'choose-scratch': U.chosen = true; save(); render(); break;
-      case 'choose-community': window.location.href = 'templates.html?for=tracker'; break;
+      case 'choose-community': window.location.href = 'templates.html?for=tracker&mode=pro'; break;
       case 'step-next': stepNext(); break;
       case 'step-back': if (U.step > 0) { U.step--; save(); render(); } break;
       case 'finish': startUniverse(); break;
@@ -4741,6 +4787,7 @@
   });
   document.addEventListener('input', function (e) {
     var t = e.target;
+    if (M && M.input(e)) return;
     if (t.id === 'u-name') { U.name = t.value.slice(0, 30); save(); var n = document.querySelector('.tr-name'); if (n && U.setup) n.textContent = U.name; }
     else if (t.id === 'of-q') { S.of.q = t.value; var ol = $('of-list'); if (ol) ol.innerHTML = ofStarList(ofStarFilter()); }
     else if (t.id === 'of-tq') { S.of.tq = t.value; var ot = $('of-tl'); if (ot) ot.innerHTML = ofTimelineList(); }
@@ -4751,6 +4798,7 @@
   });
   document.addEventListener('change', function (e) {
     var t = e.target;
+    if (M && M.change(e)) return;
     if (t.classList && t.classList.contains('sg-win')) { setWinner(t.dataset.id, t.value); return; }
     if (t.id === 'sl-fs') { var fs0 = storyById(S.sl.sel); if (fs0 && fs0.status === 'draft') { setFinalStip(fs0, t.value); save(); render(); } return; }
     if (t.id === 'of-show') { S.of.show = t.value; render(); return; }
@@ -4769,6 +4817,7 @@
     rd.onload = function () {
       var d; try { d = JSON.parse(rd.result); } catch (x) { HC.toast('That is not a universe file.', 'error'); return; }
       if (!d || d.v !== 1 || !Array.isArray(d.shows) || !Array.isArray(d.wrestlers) || !Array.isArray(d.titles)) { HC.toast('That is not a universe file.', 'error'); return; }
+      if ((d.mode === 'mma_boxing' ? 'mma_boxing' : 'pro_wrestling') !== MODE_ID) { HC.toast('That file is a ' + (d.mode === 'mma_boxing' ? 'MMA / Boxing' : 'Pro Wrestling') + ' universe. Open the ' + (d.mode === 'mma_boxing' ? 'MMA / Boxing' : 'Pro Wrestling') + ' tracker to import it.', 'error'); return; }
       HC.confirm({ title: 'Replace your universe?', message: 'The file replaces what is saved in this browser.', okLabel: 'Replace', kind: 'danger' }).then(function (ok) {
         if (!ok) return;
         if (!persist(d)) { HC.toast('Could not save that universe: the browser storage is full or blocked.', 'error'); return; }
@@ -4782,19 +4831,24 @@
   // ------------------------------------------------------------------ start
   // the pictures of the saved universe come back from the picture store first, then the page is drawn
   function start() {
-  var drafted = HC.jget('2uhub_tr_draft_result', null);
+  var drafted = MMA ? null : HC.jget('2uhub_tr_draft_result', null);
   // a template picked on the templates page is used by a universe that has not started
+  // (a template of the other mode waits until the tracker of its mode is opened)
   var picked = HC.jget(PICK_KEY, null);
+  if (picked && (picked.mode === 'mma_boxing') !== !!MMA) picked = null;
   if (picked) {
     HC.sdel(PICK_KEY);
     if (window.IS_UTRACKER) { /* the app has its own presets */ }
     else if (U.setup) HC.toast('Your universe has already started, so the template was not used. Delete the universe in Settings to start from a template.', 'warning');
-    else if (applyTemplate(picked)) { save(); HC.toast('Template ready: ' + U.name + '. Next, choose the roster at the draft.', 'success'); }
+    else if (M ? M.applyTemplate(picked) : applyTemplate(picked)) { save(); HC.toast('Template ready: ' + U.name + (M ? '. Next, add the fighters.' : '. Next, choose the roster at the draft.'), 'success'); }
   }
+  // portraits saved as pixel pictures (images/px/...) are shown as the original pictures
+  [U.wrestlers, U.retired].forEach(function (list) { (list || []).forEach(function (w) { if (w && w.img) w.img = HC.px(w.img); }); });
   ensureYears();
   if (HC.jget(KEY, null)) save();
   smoothOldCovers();   // keeps what the migrations above changed
   render();
+  if (M && M.afterStart) M.afterStart();
   if (drafted) { HC.sdel('2uhub_tr_draft_result'); if (!U.setup) { U.step = Math.max(U.step, 1); save(); } importDraft(drafted); }
   }
   function begin() {

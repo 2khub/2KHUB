@@ -8,13 +8,14 @@
 
   var LOGO = 'images/px/logo.png';
 
-  // images/john-cena.png -> images/px/john-cena.png (pixel-art portrait). Anything else is returned as is.
-  // Set to false to replace every game portrait on the site with a plain silhouette (for example after a takedown request).
+  // Portraits are shown as the original pictures (images/john-cena.png). A pixel portrait path that an older save or roster still holds
+  // (images/px/john-cena.png) is turned back into its original. Only the logo keeps its pixel look.
+  // Set SHOW_GAME_ARTWORK to false to replace every game portrait on the site with a plain silhouette (for example after a takedown request).
   var SHOW_GAME_ARTWORK = true;
   function px(src) {
     if (!SHOW_GAME_ARTWORK && /^(?:\.\/)?images\/(?!px\/(?:logo|art))/i.test(String(src || ''))) return FALLBACK_IMG;
-    var m = /^(?:\.\/)?images\/([^\/]+)\.(?:png|jpe?g|webp)$/i.exec(String(src || ''));
-    return m ? 'images/px/' + m[1] + '.png' : src;
+    var m = /^(?:\.\/)?images\/px\/(?!logo|art)([^\/]+)\.png$/i.exec(String(src || ''));
+    return m ? 'images/' + m[1] + '.png' : src;
   }
   // Every roster starts with these three editable shows (rosters themselves carry no show names)
   var DEFAULT_BRANDS = [
@@ -365,7 +366,8 @@
   // what the card says, read from the saved universe
   var lsHref = null;   // the link being followed: ?mode=mma opens the MMA / Boxing universe
   function universeCard() {
-    var U = jget(/[?&]mode=mma/.test(lsHref || location.search) ? '2uhub_universe_mma' : '2uhub_universe', null), out = { name: 'New universe', color: '#dd2230', show: '', day: '', when: 'Set up your shows, roster and titles', stats: [] };
+    var mma = /[?&]mode=mma/.test(lsHref || location.search);
+    var U = jget(mma ? '2uhub_universe_mma' : '2uhub_universe', null), out = { name: 'New universe', color: '#dd2230', show: '', day: '', when: mma ? 'Set up your events, fighters and titles' : 'Set up your shows, roster and titles', stats: [] };
     if (!U || !U.shows) return out;
     out.name = U.name || 'My Universe';
     if (!U.setup) { out.when = 'Set up your universe'; return out; }
@@ -376,7 +378,7 @@
     var sh = list[Math.max(0, Math.min(list.length - 1, cur.i || 0))];
     if (sh) { out.show = sh.name + (sh.ppv ? ' (PPV)' : ''); out.color = sh.color || out.color; out.day = LS_DAYS[sh.day] || ''; }
     out.when = 'Year ' + (Math.floor(n / 48) + 1) + ' · ' + LS_MON[Math.floor((n % 48) / 4)] + ' · Week ' + ((n % 4) + 1);
-    out.stats = [[U.shows.length, 'weekly shows'], [(U.wrestlers || []).length, 'superstars'], [(U.titles || []).length, 'titles']];
+    out.stats = mma ? [[(U.wrestlers || []).length, 'fighters'], [(U.divisions || []).length, 'weight classes'], [(U.titles || []).length, 'titles']] : [[U.shows.length, 'weekly shows'], [(U.wrestlers || []).length, 'superstars'], [(U.titles || []).length, 'titles']];
     var abs = n * 7 + (sh ? sh.day : 0), next = (U.ppvs || []).map(function (p) { return { p: p, d: p.at * 7 + (p.day || 0) - abs }; }).filter(function (x) { return x.d > 0; }).sort(function (a, b) { return a.d - b.d; })[0];
     if (next) out.next = next.p.name + ' in ' + next.d + (next.d === 1 ? ' day' : ' days');
     return out;
