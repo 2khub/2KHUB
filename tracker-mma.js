@@ -582,7 +582,7 @@
       if (!list.length) return '';
       var order = {}; u.divisions.forEach(function (d, i) { order[d.id] = i; });
       list.sort(function (a, b) { return ((order[a.divId] || 0) - (order[b.divId] || 0)) || K.byName(a, b); });
-      return '<section class="panel" id="mm-recpanel"><div class="ph"><span class="grow">Records to complete</span><span class="count" id="mm-reccount">' + list.length + '</span></div><div class="pad"><p class="muted" style="margin:0 0 8px">Every fighter needs a record (wins, losses, draws) before the universe starts. 0-0-0 is only the default. A fighter without any fight yet is a debut.</p></div><div class="rl">' +
+      return '<section class="panel" id="mm-recpanel"><div class="ph"><span class="grow">Records to complete</span><span class="count" id="mm-reccount">' + list.length + '</span></div><div class="pad"><p class="muted" style="margin:0 0 8px">Every fighter needs a record (wins, losses, draws) before the universe starts. 0-0-0 is only the default. A fighter without any fight yet is a debut.</p><div class="row wrap"><button type="button" class="btn btn-steel btn-sm" data-act="mma-rec-debut">All debut</button><button type="button" class="btn btn-steel btn-sm" data-act="mma-rec-rand">Records from their skill</button></div></div><div class="rl">' +
         list.slice(0, 60).map(recFixRow).join('') + '</div>' + (list.length > 60 ? '<div class="pad muted">And ' + (list.length - 60) + ' more after these.</div>' : '') + '</section>';
     }
     function fightersView(setup) {
@@ -709,6 +709,11 @@
       }
       var k = f + ' ' + pick(LAST) + ' ' + (taken._n = (taken._n || 0) + 1); taken[HC.keyOf(k)] = 1; return k;
     }
+    // a believable record for a skill level: better fighters have won more of their 4 to 17 fights
+    function randRec(rating) {
+      var fights = 4 + rnd(14), winp = Math.max(0.35, Math.min(0.9, 0.45 + (rating - 60) / 80)), w = Math.round(fights * winp), dr = Math.random() < 0.12 ? 1 : 0;
+      return { w: w, l: Math.max(0, fights - w - dr), d: dr };
+    }
     function sampleFighters(per) {
       var u = U(), taken = {};
       u.wrestlers.concat(u.retired || []).forEach(function (w) { taken[HC.keyOf(w.name)] = 1; });
@@ -716,9 +721,8 @@
       u.divisions.forEach(function (dv) {
         var have = u.wrestlers.filter(function (w) { return w.divId === dv.id; }).length;
         for (var i = have; i < per && u.wrestlers.length < 600; i++) {
-          var rating = Math.max(50, Math.min(95, Math.round(72 + (Math.random() + Math.random() + Math.random() - 1.5) * 24))), fights = 4 + rnd(14);
-          var winp = Math.max(0.35, Math.min(0.9, 0.45 + (rating - 60) / 80)), w = Math.round(fights * winp), dr = Math.random() < 0.12 ? 1 : 0;
-          u.wrestlers.push(newFighter(uniqueName(taken, dv.sex === 'woman'), dv.id, rating, { w: w, l: Math.max(0, fights - w - dr), d: dr }));
+          var rating = Math.max(50, Math.min(95, Math.round(72 + (Math.random() + Math.random() + Math.random() - 1.5) * 24)));
+          u.wrestlers.push(newFighter(uniqueName(taken, dv.sex === 'woman'), dv.id, rating, randRec(rating)));
           made++;
         }
       });
@@ -1257,6 +1261,13 @@
           }
           case 'mma-fighter': editFighter(id); return true;
           case 'mma-many': manyDialog(); return true;
+          case 'mma-rec-debut': case 'mma-rec-rand': {
+            var todo = u.wrestlers.filter(needsRec);
+            todo.forEach(function (fw) { fw.rec0 = a === 'mma-rec-debut' ? { w: 0, l: 0, d: 0, debut: true } : randRec(fw.rating || 70); });
+            reset(); K.save(); K.render();
+            HC.toast(todo.length + (todo.length === 1 ? ' record' : ' records') + (a === 'mma-rec-debut' ? ' set to debut.' : ' made up from the skill of each fighter. Change any of them in the fighter.'), 'success');
+            return true;
+          }
           case 'mma-debut': { var dw = K.wById(id); if (dw) { dw.rec0 = { w: 0, l: 0, d: 0, debut: true }; reset(); K.save(); K.render(); } return true; }
           case 'mma-pick': pickDialog(); return true;
           case 'mma-pick-no': HC.sdel(FPICK); K.render(); return true;
