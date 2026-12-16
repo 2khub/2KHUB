@@ -1183,7 +1183,7 @@
       else if (step === 3) body = titlesSetup();
       else if (step === 4) body = numberingPanel() + calendarHTML();
       else body = startHTML();
-      return '<p class="lead">' + HINTS[step] + '</p>' + body + '<div class="tr-wizfoot"><button type="button" class="btn btn-steel" data-act="step-back"' + (step === 0 ? ' disabled' : '') + '>Back</button>' +
+      return '<p class="lead">' + HINTS[step] + '</p>' + body + '<div class="tr-wizfoot"><button type="button" class="btn btn-steel" data-act="step-back"' + (step === 0 && window.IS_UTRACKER ? ' disabled' : '') + '>Back</button>' +
         (step < STEPS.length - 1 ? '<button type="button" class="btn btn-primary" data-act="step-next">Next</button>' : '<button type="button" class="btn btn-primary" data-act="finish">Start the universe</button>') + '</div>';
     }
     function stepCheck(step) {

@@ -166,9 +166,9 @@
   }
   function blank() {
     var b = blankPro();
-    if (MMA) {   // an MMA / Boxing universe: weight classes with a title each, PPVs without wrestling roles, no star ratings, no choice of template
+    if (MMA) {   // an MMA / Boxing universe: weight classes with a title each, PPVs without wrestling roles, no star ratings
       var cl = MMA.classes(uid);
-      b.divisions = cl.divisions; b.titles = cl.titles; b.ppvs = MMA.ppvs(uid); b.mma = { rest: 12, num: MMA.numbering() }; b.ratings = false; b.chosen = true;
+      b.divisions = cl.divisions; b.titles = cl.titles; b.ppvs = MMA.ppvs(uid); b.mma = { rest: 12, num: MMA.numbering() }; b.ratings = false;
     }
     return b;
   }
@@ -180,8 +180,9 @@
     var d = HC.jget(KEY, null);
     if (!d || d.v !== 1) return blank();
     d.mode = MODE_ID;   // saves from before the modes are Pro Wrestling; every other save belongs to the page that holds it
-    var oldSteps = d.steps5 === undefined, oldPromos = d.promoInit === undefined, b = blank();
+    var oldSteps = d.steps5 === undefined, oldPromos = d.promoInit === undefined, oldChosen = d.chosen === undefined, b = blank();
     Object.keys(b).forEach(function (k) { if (d[k] === undefined || d[k] === null) d[k] = b[k]; });
+    if (oldChosen && (d.setup || (Array.isArray(d.wrestlers) && d.wrestlers.length))) d.chosen = true;
     if (MMA) {
       if (!d.mma || typeof d.mma !== 'object') d.mma = { rest: 12 };
       if (!d.mma.rest) d.mma.rest = 12;
@@ -1074,6 +1075,7 @@
       c.locked = true;
       var notes = BULK = []; st.cur = [];
       c.segs.filter(function (x) { return x.t === 'm' && (x.winner === null || x.winner === undefined) && x.sides.length; }).forEach(function (x) {
+        if (c.segs.indexOf(x) < 0) return;
         var fs = storyFinal(x), wi = simWinner(x);
         if (fs) { var ia = x.sides.findIndex(function (sd) { return sameSet(sd, fs.a); }); if (ia >= 0 && x.sides.length === 2) wi = fs.ending.winner === 'a' ? ia : 1 - ia; }
         setWinner(x.id, String(wi));
@@ -2586,7 +2588,7 @@
   // ------------------------------------------------------------------ a new universe: from scratch or from a community template
   var PICK_KEY = '2uhub_template_pick';
   // the choice is shown once, before anything is set up (the desktop app has its own presets)
-  function needsChoice() { return !window.IS_UTRACKER && !U.setup && !U.chosen && U.step === 0 && !U.wrestlers.length; }
+  function needsChoice() { return !window.IS_UTRACKER && !U.setup && !U.chosen && U.step === 0; }
   function tcol(c, d) { return /^#[0-9a-f]{6}$/i.test(c) ? c : d; }
   function timg(s) { s = String(s || ''); return (/^(belts|images)\/[\w .\-\/]+\.(png|jpe?g|webp)$/i.test(s) && s.indexOf('..') < 0) || /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(s) ? s : ''; }
   function tnum(v, a, b, d) { v = parseInt(v, 10); return isFinite(v) && v >= a && v <= b ? v : d; }
@@ -2612,9 +2614,11 @@
     return true;
   }
   function choiceHTML() {
+    var scratchDesc = MMA ? 'Name it, set up your event series, weight classes and titles.' : 'Name it, add your own weekly shows, PPVs and titles.';
+    var commDesc = MMA ? 'Start with a starter league or a template somebody shared.' : 'Start with the shows, PPVs and titles somebody shared.';
     return '<p class="lead">How do you want to start your universe?</p><div class="tr-choice">' +
-      '<button type="button" class="tr-ch" data-act="choose-scratch"><b>Build from scratch</b><span>Name it, add your own weekly shows, PPVs and titles.</span></button>' +
-      '<button type="button" class="tr-ch" data-act="choose-community"><b>Browse the community</b><span>Start with the shows, PPVs and titles somebody shared.</span></button></div>';
+      '<button type="button" class="tr-ch" data-act="choose-scratch"><b>Build from scratch</b><span>' + scratchDesc + '</span></button>' +
+      '<button type="button" class="tr-ch" data-act="choose-community"><b>Browse the community</b><span>' + commDesc + '</span></button></div>';
   }
 
   // ------------------------------------------------------------------ views
@@ -2708,6 +2712,10 @@
     OVC = null;
     if (M) M.refresh();
     if (U.stories) syncStories();
+    if (U.setup && !M) {
+      var ri = curInst(), rc = ri && U.cards[ri.key];
+      if (rc && !rc.done && syncCashIns(rc, true)) save();
+    }
     renderBar();
     var v = $('tr-view'), vk = viewKey();
     if (lastView !== null && vk !== lastView) { v.classList.remove('tr-in'); void v.offsetWidth; v.classList.add('tr-in'); v.onanimationend = function () { v.classList.remove('tr-in'); }; }
@@ -2743,7 +2751,7 @@
       }).join('<i class="vs">vs</i>');
     }
     var t = seg.titleId ? tById(seg.titleId) : null;
-    return '<span class="tag">' + esc(mt.label) + '</span><span class="sg-main">' + body + (seg.stip ? '<em class="stip">' + esc(seg.stip) + '</em>' : '') + (seg.attack ? '<em class="stip atk">&#9876; ' + esc(seg.attack) + (seg.atkBy && seg.atkBy.length && seg.atkOn && seg.atkOn.length ? ': ' + esc(holdersText(seg.atkBy.filter(wById))) + ' on ' + esc(holdersText(seg.atkOn.filter(wById))) : '') + '</em>' : '') + (seg.shot ? '<em class="stip atk">Title shot</em>' : '') + (seg.cash ? '<em class="stip atk">Briefcase cash-in' + (seg.cash.mid ? ' (mid-match)' : '') + '</em>' : '') + (seg.prize ? '<em class="stip">Prize: title shot' + (seg.prize.ppv && ppvById(seg.prize.ppv) ? ' at ' + esc(ppvName(seg.prize.ppv)) : '') + '</em>' : '') + '</span>' +
+    return '<span class="tag">' + esc(mt.label) + '</span><span class="sg-main">' + body + (seg.stip ? '<em class="stip">' + esc(seg.stip) + '</em>' : '') + (seg.attack ? '<em class="stip atk">&#9876; ' + esc(seg.attack) + (seg.atkBy && seg.atkBy.length && seg.atkOn && seg.atkOn.length ? ': ' + esc(holdersText(seg.atkBy.filter(wById))) + ' on ' + esc(holdersText(seg.atkOn.filter(wById))) : '') + '</em>' : '') + (seg.shot ? '<em class="stip atk">Title shot</em>' : '') + (seg.cash ? '<em class="stip atk">Briefcase cash-in (' + (seg.cash.mid ? 'mid-match' : seg.cash.when === 'pre' ? 'before match' : 'after-match attack') + ')</em>' : '') + (seg.prize ? '<em class="stip">Prize: title shot' + (seg.prize.ppv && ppvById(seg.prize.ppv) ? ' at ' + esc(ppvName(seg.prize.ppv)) : '') + '</em>' : '') + '</span>' +
       (t ? '<span class="sg-title">' + cover(t, 'sm') + esc(t.name) + '</span>' : '');
   }
   var DIE = '<svg viewBox="0 0 7 7" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 0h5v1h1v5h-1v1h-5v-1h-1v-5h1zM2 2h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1z" fill-rule="evenodd"/></svg>';
@@ -3000,7 +3008,8 @@
     var allSug = locked ? '' : storySugHTML(inst) + tourSugHTML(inst, card) + sugHTML + quickHTML(inst, card), nSug = (allSug.match(/data-act="(sug-book|sl-book|qm-book|sl-book-all|tour-book)"/g) || []).length;
     sugHTML = !allSug ? '' : '<details class="sug-box"' + ((S.sugOpen === undefined ? !card.segs.length : S.sugOpen) ? ' open' : '') + '><summary>Suggestions' + (nSug ? '<b>' + nSug + '</b>' : '') + '</summary>' + allSug + '</details>';
     var segs = card.segs.length ? card.segs.map(function (seg, i) {
-      return '<li class="sg" data-id="' + seg.id + '"><span class="sg-n">' + (i + 1) + '</span><div class="sg-body"' + (locked ? '' : ' data-act="seg-edit" data-id="' + seg.id + '"') + '>' + segSummary(seg) + '</div>' + (locked ? winSelect(seg) + (seg.prizeWait ? '<button type="button" class="btn btn-primary btn-sm" data-act="prize-pick" data-id="' + seg.id + '">Choose the title shot</button>' : '') + rateWidget(seg) : '') +
+      var ciBtn = seg.t === 'm' && cashInsForSeg(seg).length ? '<button type="button" class="btn btn-primary btn-sm sg-cash" data-act="cash-in" data-id="' + seg.id + '">Cash in</button>' : '';
+      return '<li class="sg" data-id="' + seg.id + '"><span class="sg-n">' + (i + 1) + '</span><div class="sg-body"' + (locked ? '' : ' data-act="seg-edit" data-id="' + seg.id + '"') + '>' + segSummary(seg) + '</div>' + ciBtn + (locked ? winSelect(seg) + (seg.prizeWait ? '<button type="button" class="btn btn-primary btn-sm" data-act="prize-pick" data-id="' + seg.id + '">Choose the title shot</button>' : '') + rateWidget(seg) : '') +
         (locked ? '' : '<div class="sg-tools"><button type="button" class="icon-btn" data-act="seg-up" data-id="' + seg.id + '" aria-label="Move up"' + (i === 0 ? ' disabled' : '') + '>&#9650;</button>' +
         '<button type="button" class="icon-btn" data-act="seg-down" data-id="' + seg.id + '" aria-label="Move down"' + (i === card.segs.length - 1 ? ' disabled' : '') + '>&#9660;</button>' +
         '<button type="button" class="icon-btn" data-act="seg-del" data-id="' + seg.id + '" aria-label="Remove">&times;</button></div>') + '</li>';
@@ -3593,7 +3602,7 @@
     else if (step === 4) body = calendarHTML();
     else body = startHTML();
     var hint = ['Name your universe and choose your weekly shows and the day each one airs.', 'Pick the roster, add superstars or tag teams if you want, and draft it across your weekly shows.', 'Set each superstar as a face, heel or tweener and as a main, mid or low card act.', 'Create your titles (each one for men or for women) and, if you want, set the first champions.', 'Place more PPVs if you want: click a day on the calendar to add one there.', 'Last step: choose the month your universe starts in.'][step];
-    return '<p class="lead">' + hint + '</p>' + body + '<div class="tr-wizfoot"><button type="button" class="btn btn-steel" data-act="step-back"' + (step === 0 ? ' disabled' : '') + '>Back</button>' +
+    return '<p class="lead">' + hint + '</p>' + body + '<div class="tr-wizfoot"><button type="button" class="btn btn-steel" data-act="step-back"' + (step === 0 && window.IS_UTRACKER ? ' disabled' : '') + '>Back</button>' +
       (step < STEPS.length - 1 ? '<button type="button" class="btn btn-primary" data-act="step-next">Next</button>' : '<button type="button" class="btn btn-primary" data-act="finish">Start the universe</button>') + '</div>';
   }
   function draftPanelHTML() {
@@ -4409,6 +4418,7 @@
         if (seg.t === 'p') rivFromPromo(seg, inst);
         else if (seg.ctx) { if (old) removeRivEntries(old.id, ['atk']); storyRelog(seg, inst); }
         else { if (old) removeRivEntries(old.id, ['atk']); rivFromAttack(seg, inst); if (relog) afterResult(seg, inst, true); }
+        syncCashIns(c, false);
         save(); h.close(); render();
         return false;
       } }
@@ -4495,51 +4505,148 @@
     if (card.locked) { HC.toast('This card is locked.', 'warning'); return; }
     var line = bookShot(sh, card); save(); render(); HC.toast(line, 'success');
   }
-  // the briefcase holder challenges a champion of their division, on this show: after a match (a new match for the title) or during the match of the champion (it becomes a 3-way)
+  // the briefcase holder challenges an eligible champion in a match on the card (before, during, or after—even after locking the card)
   var FFA_ID = { 3: 't3', 4: 'f4', 5: 'w5', 6: 'w6', 8: 'w8' };
-  function cashIn(reignId) {
+  function cashInsForSeg(seg) {
+    if (!seg || seg.t !== 'm' || !feat('cases')) return [];
+    var inSeg = {};
+    seg.sides.forEach(function (sd) { sd.forEach(function (id) { inSeg[id] = 1; }); });
+    var out = [];
+    U.reigns.filter(function (g) { return g.end === null && isCase(tById(g.titleId)) && g.holders.length && wById(g.holders[0]); }).forEach(function (g) {
+      var ct = tById(g.titleId), holder = g.holders[0];
+      var titles = U.titles.filter(function (t) {
+        if (isTag(t) || isCase(t) || t.sex !== ct.sex) return false;
+        var ch = openReign(t.id);
+        return ch && ch.holders.indexOf(holder) < 0 && ch.holders.some(function (id) { return !!inSeg[id]; });
+      });
+      if (titles.length) out.push({ reign: g, caseTitle: ct, holder: holder, titles: titles });
+    });
+    return out;
+  }
+  function cashIn(segId) {
     var inst = curInst(); if (!inst) return;
     var card = U.cards[inst.key] || (U.cards[inst.key] = { segs: [] });
-    if (card.locked) { HC.toast('This card is locked. Cash in on the next show.', 'warning'); return; }
-    var r = U.reigns.filter(function (x) { return x.id === reignId && x.end === null; })[0], ct = r && tById(r.titleId); if (!r || !ct) return;
-    var holder = r.holders[0];
-    var opts = U.titles.filter(function (t) { var o = openReign(t.id); return !isTag(t) && !isCase(t) && t.sex === ct.sex && o && o.holders.indexOf(holder) < 0; });
-    if (!opts.length) { HC.toast('There is no champion to cash in on.', 'warning'); return; }
-    var d = { title: opts[0].id, when: 'post' }, body = div('fe');
-    function champSeg(t) { var ch = openReign(t.id); return ch ? card.segs.filter(function (sg) { return sg.t === 'm' && sg.sides.some(function (sd) { return sd.some(function (id) { return ch.holders.indexOf(id) >= 0; }); }); })[0] || null : null; }
-    // can the match of the champion take a third superstar? Only a singles match for this title (or for none) can.
-    function midInfo(t) {
-      var ch = openReign(t.id), sg = champSeg(t), who = ch ? holdersText(ch.holders) : 'The champion';
-      if (!sg) return { ok: false, why: who + ' has no match on this card.' };
-      if (sg.shot || sg.cash) return { ok: false, why: 'The match of ' + who + ' comes from another contract.' };
-      if (sg.titleId && sg.titleId !== t.id) return { ok: false, why: 'The match of ' + who + ' is for another title.' };
-      if (!sg.sides.every(function (sd) { return sd.length === 1; }) || !FFA_ID[sg.sides.length + 1]) return { ok: false, why: 'The match of ' + who + ' cannot take one more superstar (only a singles match can).' };
-      if (sg.sides.some(function (sd) { return sd[0] === holder; })) return { ok: false, why: wName(holder) + ' is already in that match.' };
-      return { ok: true, seg: sg, label: MT[FFA_ID[sg.sides.length + 1]].label };
+    var seg = card.segs.filter(function (s) { return s.id === segId; })[0];
+    if (!seg || seg.t !== 'm') return;
+    var elig = cashInsForSeg(seg);
+    if (!elig.length) { HC.toast('No eligible champion or briefcase for this match.', 'warning'); return; }
+    var segDone = seg.winner !== null && seg.winner !== undefined;
+    var d = { reignId: elig[0].reign.id, titleId: elig[0].titles[0].id, when: segDone ? 'post' : 'mid' }, body = div('fe');
+
+    function curElig() { return elig.filter(function (x) { return x.reign.id === d.reignId; })[0] || elig[0]; }
+    function midInfo(ce, t) {
+      if (segDone) return { ok: false, why: 'This match is already finished.' };
+      if (seg.shot || seg.cash) return { ok: false, why: 'This match comes from another contract.' };
+      if (seg.titleId && seg.titleId !== t.id) return { ok: false, why: 'This match is for another title.' };
+      if (!seg.sides.every(function (sd) { return sd.length === 1; }) || !FFA_ID[seg.sides.length + 1]) return { ok: false, why: 'Only a singles or free-for-all match can add a challenger mid-match.' };
+      if (seg.sides.some(function (sd) { return sd[0] === ce.holder; })) return { ok: false, why: wName(ce.holder) + ' is already in this match.' };
+      return { ok: true, label: MT[FFA_ID[seg.sides.length + 1]].label };
     }
     function draw() {
-      var t = tById(d.title), mi = midInfo(t); if (!mi.ok && d.when === 'mid') d.when = 'post';
-      body.innerHTML = '<p>' + esc(wName(holder)) + ' cashes in the ' + esc(ct.name) + '. The briefcase is used up, win or lose.</p><label class="lbl" for="ci-title">Title</label><select id="ci-title" class="hc-select">' +
-        opts.map(function (x) { return '<option value="' + x.id + '"' + (x.id === d.title ? ' selected' : '') + '>' + esc(x.name) + ' (' + esc(holdersText(openReign(x.id).holders)) + ')</option>'; }).join('') + '</select>' +
-        '<label class="chk"><input type="checkbox" id="ci-mid"' + (d.when === 'mid' ? ' checked' : '') + (mi.ok ? '' : ' disabled') + '> During the match of the champion (it becomes a 3-way)</label>' +
-        '<p class="muted ci-note">' + (d.when === 'mid' ? 'The match of ' + esc(holdersText(openReign(t.id).holders)) + ' becomes a ' + esc(mi.label) + ' for the ' + esc(t.name) + '.' : 'A new match is added for the ' + esc(t.name) + ', right after the match of ' + esc(holdersText(openReign(t.id).holders)) + (champSeg(t) ? '' : ' (it has none, so it goes at the end)') + '. Move it up or down on the card for a pre-match or a post-match cash-in.') + (mi.ok ? '' : ' <br>During the match is not possible: ' + esc(mi.why)) + '</p>';
+      var ce = curElig();
+      if (!ce.titles.some(function (t) { return t.id === d.titleId; })) d.titleId = ce.titles[0].id;
+      var t = tById(d.titleId), ch = openReign(t.id), mi = midInfo(ce, t);
+      if (segDone) d.when = 'post';
+      else if (!mi.ok && d.when === 'mid') d.when = 'post';
+      var champNames = ch ? holdersText(ch.holders) : 'Champion';
+      var optBtn = function (k, title, desc, off) {
+        return '<button type="button" class="ci-opt' + (d.when === k ? ' on' : '') + '" data-ci="' + k + '"' + (off ? ' disabled' : '') + '><b>' + esc(title) + '</b><span>' + esc(desc) + '</span></button>';
+      };
+      var optsHtml = segDone
+        ? optBtn('post', 'After-match attack', 'Adds a new ' + t.name + ' match (' + wName(ce.holder) + ' vs ' + champNames + ') right after this match.', false) +
+          '<p class="muted ci-note">This match is already done, so only an after-match attack cash-in is available.</p>'
+        : optBtn('pre', 'Before the match', 'Adds a new ' + t.name + ' match (' + wName(ce.holder) + ' vs ' + champNames + ') right before this match.', false) +
+          optBtn('mid', 'Mid-match cash-in', mi.ok ? 'Adds ' + wName(ce.holder) + ' to this match, turning it into a ' + mi.label + ' for the ' + t.name + '.' : 'Not available: ' + mi.why, !mi.ok) +
+          optBtn('post', 'After-match attack', 'Adds a new ' + t.name + ' match (' + wName(ce.holder) + ' vs ' + champNames + ') right after this match.', false);
+      body.innerHTML = '<p><b>' + esc(wName(ce.holder)) + '</b> cashes in the <b>' + esc(ce.caseTitle.name) + '</b>. The briefcase is used up, win or lose.</p>' +
+        (elig.length > 1 ? '<label class="lbl" for="ci-case">Briefcase</label><select id="ci-case" class="hc-select">' +
+          elig.map(function (x) { return '<option value="' + x.reign.id + '"' + (x.reign.id === ce.reign.id ? ' selected' : '') + '>' + esc(x.caseTitle.name + ' (' + wName(x.holder) + ')') + '</option>'; }).join('') + '</select>' : '') +
+        (ce.titles.length > 1 ? '<label class="lbl" for="ci-title">Championship</label><select id="ci-title" class="hc-select">' +
+          ce.titles.map(function (x) { return '<option value="' + x.id + '"' + (x.id === d.titleId ? ' selected' : '') + '>' + esc(x.name) + ' (' + esc(holdersText(openReign(x.id).holders)) + ')</option>'; }).join('') + '</select>'
+          : '<div class="ci-target">' + cover(t, 'sm') + '<span><b>' + esc(t.name) + '</b><em>Champion: ' + esc(champNames) + '</em></span></div>') +
+        '<span class="lbl">When to cash in</span><div class="ci-opts">' + optsHtml + '</div>';
     }
     draw();
-    body.addEventListener('change', function (e) { if (e.target.id === 'ci-title') { d.title = e.target.value; draw(); } });
-    body.addEventListener('change', function (e) { if (e.target.id === 'ci-mid') { d.when = e.target.checked ? 'mid' : 'post'; draw(); } });
+    body.addEventListener('change', function (e) {
+      if (e.target.id === 'ci-case') { d.reignId = e.target.value; draw(); }
+      else if (e.target.id === 'ci-title') { d.titleId = e.target.value; draw(); }
+    });
+    body.addEventListener('click', function (e) {
+      var o = e.target.closest('[data-ci]');
+      if (o && !o.disabled) { d.when = o.dataset.ci; draw(); }
+    });
     modal('Cash in the briefcase', body, [{ label: 'Not now', kind: 'steel' }, { label: 'Cash in', kind: 'primary', onClick: function () {
-      var t = tById(d.title), ch = t && openReign(t.id); if (!t || !ch) return;
-      var mi = midInfo(t), cash = { title: ct.id, reign: r.id };
+      var ce = curElig(), r = ce.reign, ct = ce.caseTitle, holder = ce.holder;
+      var t = tById(d.titleId), ch = t && openReign(t.id); if (!t || !ch) return;
+      var mi = midInfo(ce, t), when = segDone ? 'post' : d.when;
+      if (when === 'mid' && !mi.ok) when = 'post';
+      var cash = { title: ct.id, reign: r.id, when: when, champ: ch.holders[0] };
       r.end = U.cur.n; r.ed = inst.day;
-      if (d.when === 'mid' && mi.ok) {
-        cash.mid = true; mi.seg.sides.push([holder]); mi.seg.mtype = FFA_ID[mi.seg.sides.length]; mi.seg.titleId = t.id; mi.seg.cash = cash;
-        save(); render(); HC.toast(wName(holder) + ' cashes in during the match: it is now a ' + mi.label + '.', 'success');
+      if (when === 'mid' && mi.ok) {
+        cash.mid = true; cash.origTitle = seg.titleId || ''; cash.origMtype = seg.mtype;
+        seg.sides.push([holder]); seg.mtype = FFA_ID[seg.sides.length]; seg.titleId = t.id; seg.cash = cash;
+        save(); render(); HC.toast(wName(holder) + ' cashes in mid-match: it is now a ' + mi.label + '.', 'success');
         return;
       }
-      var seg = { id: uid(), t: 'm', mtype: '1v1', sides: [[holder], [ch.holders[0]]], stip: '', titleId: t.id, winner: null, eff: null, attack: '', cash: cash }, cs = champSeg(t), at = cs ? card.segs.indexOf(cs) + 1 : card.segs.length;
-      card.segs.splice(at, 0, seg);
-      save(); render(); HC.toast(wName(holder) + ' cashes in on ' + holdersText(ch.holders) + ' after the match.', 'success');
+      var newSeg = { id: uid(), t: 'm', mtype: '1v1', sides: [[holder], [ch.holders[0]]], stip: '', titleId: t.id, winner: null, eff: null, attack: '', cash: cash };
+      var idx = card.segs.indexOf(seg), at = when === 'pre' ? (idx >= 0 ? idx : 0) : (idx >= 0 ? idx + 1 : card.segs.length);
+      card.segs.splice(at, 0, newSeg);
+      save(); render(); HC.toast(wName(holder) + ' cashes in ' + (when === 'pre' ? 'before the match' : 'with an after-match attack') + ' on ' + holdersText(ch.holders) + '.', 'success');
     } }]);
+  }
+  // Keep unplayed cash-in matches pointed at the current champion if the title changes hands before the cash-in happens.
+  function syncCashIns(card, quiet) {
+    if (!card || !card.segs || !card.segs.length) return false;
+    var changed = false, rm = [], notes = [];
+    card.segs.forEach(function (sg) {
+      if (sg.t !== 'm' || !sg.cash || (sg.winner !== null && sg.winner !== undefined) || !sg.titleId) return;
+      var t = tById(sg.titleId), ch = t && !isTag(t) && !isCase(t) ? openReign(sg.titleId) : null;
+      var cr = U.reigns.filter(function (x) { return x.id === sg.cash.reign; })[0];
+      var holder = (cr && cr.holders[0]) || (!sg.cash.mid && sg.sides[0] && sg.sides[0][0]) || '';
+      if (!ch || !ch.holders.length || (holder && ch.holders.indexOf(holder) >= 0)) {
+        var why = ch && holder && ch.holders.indexOf(holder) >= 0 ? ' because they already hold the ' + t.name + '.' : ' because the title is vacant.';
+        releaseContracts(sg);
+        if (sg.cash.mid) {
+          if (holder) sg.sides = sg.sides.filter(function (sd) { return sd.indexOf(holder) < 0; });
+          if (sg.cash.origTitle !== undefined) sg.titleId = sg.cash.origTitle;
+          if (sg.cash.origMtype) sg.mtype = sg.cash.origMtype;
+          delete sg.cash;
+          changed = true;
+          notes.push({ kind: 'warning', msg: (holder ? wName(holder) + '\'s ' : '') + 'mid-match cash-in is cancelled' + why });
+          return;
+        }
+        rm.push(sg);
+        changed = true;
+        notes.push({ kind: 'warning', msg: (holder ? wName(holder) + '\'s ' : '') + 'cash-in match is cancelled' + why });
+        return;
+      }
+      var champId = ch.holders[0];
+      if (!sg.cash.mid) {
+        if (!holder) return;
+        if (sg.sides.length !== 2 || sg.sides[0].length !== 1 || sg.sides[1].length !== 1 || sg.sides[0][0] !== holder || sg.sides[1][0] !== champId) {
+          sg.sides = [[holder], [champId]];
+          sg.cash.champ = champId;
+          changed = true;
+          notes.push({ kind: 'success', msg: 'Cash-in updated: ' + wName(holder) + ' now faces new champion ' + holdersText(ch.holders) + ' for the ' + t.name + '.' });
+        }
+        return;
+      }
+      var hasChamp = sg.sides.some(function (sd) { return ch.holders.some(function (id) { return sd.indexOf(id) >= 0; }); });
+      if (!hasChamp && sg.cash.champ && sg.cash.champ !== champId) {
+        var replaced = false;
+        sg.sides.forEach(function (sd) {
+          if (!replaced && sd.length === 1 && sd[0] === sg.cash.champ) { sd[0] = champId; replaced = true; }
+        });
+        if (replaced) {
+          sg.cash.champ = champId;
+          changed = true;
+          notes.push({ kind: 'success', msg: 'Cash-in updated: ' + holdersText(ch.holders) + ' replaces the former champion in the ' + t.name + ' cash-in.' });
+        }
+      }
+    });
+    if (rm.length) card.segs = card.segs.filter(function (s) { return rm.indexOf(s) < 0; });
+    if (notes.length && !quiet && !SIM && !BULK) notes.forEach(function (n) { HC.toast(n.msg, n.kind); });
+    return changed;
   }
   // contracts and shots: shown beside the card
   function oppHTML() {
@@ -4547,8 +4654,8 @@
     var curAbs = instAbs(inst), rows = '', card = U.cards[inst.key], open = !(card && card.locked);
     U.reigns.filter(function (g) { return g.end === null && isCase(tById(g.titleId)); }).forEach(function (g) {
       var t = tById(g.titleId);
-      rows += '<div class="op"><span class="op-t">' + cover(t, 'sm') + '<span class="op-i"><b>' + esc(t.name) + '</b>' + hold(g.holders, 'sm') + '<em>day ' + Math.max(0, curAbs - reignStart(g)) + ' with the briefcase</em></span></span>' +
-        '<button type="button" class="btn btn-primary btn-sm" data-act="cash-in" data-id="' + g.id + '"' + (open ? '' : ' disabled') + '>Cash in</button></div>';
+      rows += '<div class="op op-case"><span class="op-t">' + cover(t, 'sm') + '<span class="op-i"><b>' + esc(t.name) + '</b>' + hold(g.holders, 'sm') + '<em>day ' + Math.max(0, curAbs - reignStart(g)) + ' with the briefcase</em></span></span>' +
+        '<p class="op-hint">To cash in, book an eligible champion on the card and tap <b>Cash in</b> on their match (before, mid-match, or after—even with the card locked).</p></div>';
     });
     U.shots.filter(function (x) { return !x.used && wById(x.holder) && tById(x.titleId); }).forEach(function (x) {
       var pv = x.ppv && ppvById(x.ppv), here = pv && inst.ppv && inst.ppv.id === pv.id, left = pv ? absDay(pv.at, pv.day) - curAbs : 0;
@@ -4574,7 +4681,7 @@
     var left = todo.filter(function (x) { return storyFinal(x); });
     todo = todo.filter(function (x) { return left.indexOf(x) < 0; });
     BULK = [];
-    todo.forEach(function (x) { setWinner(x.id, String(Math.floor(Math.random() * x.sides.length))); });
+    todo.forEach(function (x) { if (c.segs.indexOf(x) >= 0) setWinner(x.id, String(Math.floor(Math.random() * x.sides.length))); });
     var notes = BULK; BULK = null;
     if (notes.length) consequences('What the results changed', notes);
     HC.toast(todo.length + (todo.length === 1 ? ' winner' : ' winners') + ' picked at random.' + (left.length ? ' The final match of a storyline is left for you.' : ''), 'success');
@@ -4591,6 +4698,7 @@
     seg.winner = win;
     seg.eff = win !== null && seg.titleId ? applyEffect(seg, inst.n, inst.day) : null;
     var prizeLines = applyPrize(seg, inst, !!BULK);
+    syncCashIns(c, !!BULK);
     save(); render();
     if (seg.eff && seg.eff.type === 'new' && isCase(tById(seg.titleId))) HC.toast(holdersText(seg.sides[win].slice(0, 1)) + ' wins the ' + tById(seg.titleId).name + ' and can cash it in any time.', 'success');
     else if (seg.eff && seg.eff.type === 'new') HC.toast('New champion: ' + holdersText(U.reigns.filter(function (g) { return g.id === seg.eff.reign; })[0].holders) + '.', 'success');
@@ -4624,7 +4732,9 @@
       releaseContracts(seg);
       if (seg.t === 'p') undoPromo(seg.eff);
       else if (seg.eff && !undoEffect(seg.eff)) { HC.toast('Later title changes depend on this result. Edit those first.', 'warning'); return; }
-      c.segs = c.segs.filter(function (s) { return s !== seg; }); save(); render();
+      c.segs = c.segs.filter(function (s) { return s !== seg; });
+      syncCashIns(c, false);
+      save(); render();
     });
   }
 
@@ -4740,10 +4850,13 @@
         break;
       }
       case 'promo-del': U.promoTypes.splice(+b.dataset.i, 1); save(); render(); break;
-      case 'choose-scratch': U.chosen = true; save(); render(); break;
-      case 'choose-community': window.location.href = 'templates.html?for=tracker&mode=pro'; break;
+      case 'choose-scratch': U.chosen = true; save(); render(); window.scrollTo(0, 0); break;
+      case 'choose-community': window.location.href = 'templates.html?for=tracker&mode=' + (MMA ? 'mma' : 'pro'); break;
       case 'step-next': stepNext(); break;
-      case 'step-back': if (U.step > 0) { U.step--; save(); render(); } break;
+      case 'step-back':
+        if (U.step > 0) { U.step--; save(); render(); window.scrollTo(0, 0); }
+        else if (!window.IS_UTRACKER) { U.chosen = false; save(); render(); window.scrollTo(0, 0); }
+        break;
       case 'finish': startUniverse(); break;
       case 'start-month': U.startMonth = +b.dataset.m; save(); render(); break;
       case 'export': {
@@ -4849,7 +4962,7 @@
   smoothOldCovers();   // keeps what the migrations above changed
   render();
   if (M && M.afterStart) M.afterStart();
-  if (drafted) { HC.sdel('2uhub_tr_draft_result'); if (!U.setup) { U.step = Math.max(U.step, 1); save(); } importDraft(drafted); }
+  if (drafted) { HC.sdel('2uhub_tr_draft_result'); if (!U.setup) { U.chosen = true; U.step = Math.max(U.step, 1); save(); } importDraft(drafted); }
   }
   function begin() {
     var go = function () { if (window.ImgStore) { try { ImgStore.sweep(U, [localStorage.getItem(OTHER_KEY)]); } catch (e) { /* ignore */ } } start(); optimizeImages(); };
